@@ -1277,3 +1277,63 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Portadas de servicios con las ilustraciones de Claudia (computador y tableta) ----------
+   La ilustración se ve casi completa, pegada a la derecha, y la tarjeta de texto
+   va siempre a la izquierda, sobre la parte vacía del dibujo. */
+@media (min-width: 768px) {
+    .caja-servicio:has(.caja-servicio__fondo) {
+        display: flex;
+        align-items: center;
+        min-height: clamp(430px, 50vw, 700px);
+    }
+
+    .caja-servicio:has(.caja-servicio__fondo) .caja-servicio__fondo img {
+        object-position: right 40%;
+    }
+
+    .caja-servicio__fondo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(244, 244, 252, 0.85) 0%, rgba(244, 244, 252, 0.35) 28%, rgba(244, 244, 252, 0) 46%);
+    }
+
+    .caja-servicio:has(.caja-servicio__fondo)>.e-contenedor {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding-left: max(28px, calc(50vw - 610px));
+    }
+
+    .caja-servicio:has(.caja-servicio__fondo) .e-columna:has([class*="espacio-portada"]) {
+        display: none;
+    }
+
+    .caja-servicio:has(.caja-servicio__fondo) .e-columna:has(.vidrio) {
+        flex: none;
+        width: clamp(300px, 31vw, 430px);
+    }
+
+    .caja-servicio:has(.caja-servicio__fondo) .vidrio {
+        width: 100%;
+        margin: 40px 0 70px;
+        padding: 30px 30px 34px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 18px 46px rgba(43, 40, 112, 0.16);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        text-align: left;
+    }
+
+    .caja-servicio--orilla:has(.caja-servicio__fondo)>.e-contenedor {
+        padding-left: max(24px, calc(50vw - 690px));
+    }
+
+    .caja-servicio--orilla:has(.caja-servicio__fondo) .e-columna:has(.vidrio) {
+        width: clamp(280px, 26vw, 380px);
+    }
+}

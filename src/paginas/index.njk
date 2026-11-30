@@ -9,7 +9,7 @@
 {% import "macros.njk" as m %}
 
 {% block precarga %}
-    {{ precargarFoto('dra-claudia-terraza-2', '(max-width: 767px) 80vw, 460px') }}
+    {{ precargarFoto('claudia-saludo', '(max-width: 767px) 80vw, 460px') }}
 {% endblock %}
 
 {% block contenido %}
@@ -26,7 +26,7 @@
             </div>
         </div>
         <figure class="inicio-portada__foto">
-            {{ foto('dra-claudia-terraza-2', 'Dra. Claudia Yolima Díaz en CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
+            {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz en CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
             <figcaption>
                 <strong>Dra. Claudia Yolima Díaz</strong>
                 <span>Psicóloga, Chía</span>
@@ -39,7 +39,7 @@
 <section class="bloque bloque--blanco">
     <div class="bloque__caja quienes">
         <figure class="quienes__foto">
-            {{ foto('consultorio-vista', 'Consultorio de CENPAIF en Chía, con vista a las montañas', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+            {{ foto('claudia-consultorio', 'La Dra. Claudia te recibe en el consultorio de CENPAIF en Chía', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
         </figure>
         <div class="quienes__texto">
             {{ m.titulo('Un centro de psicología cercano para adultos, adolescentes y familias', 'h2', 'titulo-ekit--verde') }}
@@ -53,13 +53,13 @@
 
 {# ---------- Nuestros servicios ---------- #}
 {% set galeria = [
-    ['servicio-individual', '/psicologos-en-chia/', 'Psicología presencial y Virtual', 'Sesiones personalizadas para adultos que buscan superar problemas como: ansiedad, depresión y crecimiento personal. Entre otras.'],
-    ['servicio-pareja-familia', '/terapia-de-pareja/', 'Terapia de Pareja y Familiar', 'Resolución de conflictos y mejora de la comunicación en pareja y familia'],
-    ['servicio-vocacional', '/orientacion-vocacional/', 'Orientación Vocacional', 'Acompañamiento profesional para fortalecer autoconocimiento (intereses y talentos) seguridad personal, toma decisiones informadas, prevención del fracaso académico y satisfacción de la vida laboral Capacitación en habilidades para la vida en el exterior.'],
-    ['servicio-bateria-psicosocial', '/aplicacion-de-bateria-de-riesgo-psicosocial/', 'Aplicación de Batería de Riesgo Psicosocial', 'La aplicación de la Batería de Riesgo Psicosocial, es una exigencia legal. Es una herramienta diseñada para identificar, evaluar y gestionar los factores que pueden afectar el bienestar emocional, mental y laboral de los trabajadores.'],
-    ['servicio-talleres-empresariales', '/talleres-empresariales/', 'Talleres Empresariales', 'Permiten mejorar la productividad, fomentar el trabajo en equipo y desarrollar habilidades de liderazgo. Modalidad vivencial, test auto aplicables y seguimiento personalizado.'],
-    ['servicio-talleres-emocionales', '/talleres-de-inteligencia-emocional/', 'Talleres de inteligencia emocional', 'Fortalece la autoconciencia emocional, estimula la autorregulación para gestionar el estrés y la frustración manteniendo un enfoque positivo mejorando las relaciones personales.'],
-    ['servicio-empoderamiento', '/programa-de-empoderamiento-individual/', 'Programa de Empoderamiento individual', 'Es un proceso de crecimiento personal. En la primera sesión realizamos una exploración profunda para identificar estado emocional, y situaciones que estén generando bloqueo en proyectos o relaciones interpersonales.']
+    ['claudia-psicologia', '/psicologos-en-chia/', 'Psicología presencial y Virtual', 'Sesiones personalizadas para adultos que buscan superar problemas como: ansiedad, depresión y crecimiento personal. Entre otras.'],
+    ['claudia-pareja', '/terapia-de-pareja/', 'Terapia de Pareja y Familiar', 'Resolución de conflictos y mejora de la comunicación en pareja y familia'],
+    ['claudia-vocacional', '/orientacion-vocacional/', 'Orientación Vocacional', 'Acompañamiento profesional para fortalecer autoconocimiento (intereses y talentos) seguridad personal, toma decisiones informadas, prevención del fracaso académico y satisfacción de la vida laboral Capacitación en habilidades para la vida en el exterior.'],
+    ['claudia-bateria', '/aplicacion-de-bateria-de-riesgo-psicosocial/', 'Aplicación de Batería de Riesgo Psicosocial', 'La aplicación de la Batería de Riesgo Psicosocial, es una exigencia legal. Es una herramienta diseñada para identificar, evaluar y gestionar los factores que pueden afectar el bienestar emocional, mental y laboral de los trabajadores.'],
+    ['claudia-talleres-empresariales', '/talleres-empresariales/', 'Talleres Empresariales', 'Permiten mejorar la productividad, fomentar el trabajo en equipo y desarrollar habilidades de liderazgo. Modalidad vivencial, test auto aplicables y seguimiento personalizado.'],
+    ['claudia-talleres-emocionales', '/talleres-de-inteligencia-emocional/', 'Talleres de inteligencia emocional', 'Fortalece la autoconciencia emocional, estimula la autorregulación para gestionar el estrés y la frustración manteniendo un enfoque positivo mejorando las relaciones personales.'],
+    ['claudia-empoderamiento', '/programa-de-empoderamiento-individual/', 'Programa de Empoderamiento individual', 'Es un proceso de crecimiento personal. En la primera sesión realizamos una exploración profunda para identificar estado emocional, y situaciones que estén generando bloqueo en proyectos o relaciones interpersonales.']
 ] %}
 <section class="servicios">
     <div class="servicios__caja">

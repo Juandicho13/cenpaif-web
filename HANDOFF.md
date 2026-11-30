@@ -1117,3 +1117,11 @@ Míralo en el celular: <dirección de la vista previa>
 - Ley 1090 de 2006 (Función Pública): https://www.funcionpublica.gov.co/eva/gestornormativo/norma_pdf.php?i=66205
 - Ley 1581 de 2012: https://normas.cra.gov.co/Gestor/Docs/ley_1581_2012.htm
 - Decreto 1377 de 2013: https://normativa.colpensiones.gov.co/colpensiones/compilacion/docs/decreto_1377_2013.htm
+
+## 30 nov 2026: ilustraciones 3D de Claudia
+
+- Las portadas de los 7 servicios, la portada y "quiénes somos" del inicio y las tarjetas de servicios usan ahora las ilustraciones 3D del personaje Claudia (hechas en Gemini): `fotos/claudia-*.jpg`.
+- En computador la ilustración se ve casi completa, pegada a la derecha, y la tarjeta de texto va siempre a la izquierda (reglas al final de `15-diseno.css`). `caja-servicio--orilla` pega la tarjeta más al borde (Terapia de pareja). En celular sigue la foto arriba y la tarjeta debajo.
+- Psicólogos en Chía ya usa la misma portada de borde a borde que los demás servicios.
+- Faltan por generar: portada de Sobre Nosotros y retrato 1:1 del equipo (siguen las fotos reales).
+- Se borraron las fotos de banco que quedaron sin uso.
