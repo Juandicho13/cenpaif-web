@@ -1134,3 +1134,11 @@ Míralo en el celular: <dirección de la vista previa>
 - Símbolo de WhatsApp: ahora es la forma oficial (`src/iconos/whatsapp.svg`).
 - Pie: redes en círculos (WhatsApp, Instagram y Facebook) centradas, como en GestandoValor (`.pie__redes` en `14-pie.css`).
 - Se quitó la página de Pagos (menú, pie y página). Los enlaces de Wompi, PayPal y reseñas quedaron en `docs/ENLACES-CARTELES.md` para los carteles con QR y NFC. `/pagos/` redirige al inicio.
+
+## 30 nov 2026 (noche): contenido de los servicios sin bloques largos de texto
+
+- Psicólogos en Chía, Terapia de pareja, Empoderamiento y Orientación vocacional: el contenido debajo de la portada ya no usa `.cita` con listas largas. Piezas nuevas en `src/estilos/16-contenido-servicios.css`:
+  - `.quienes` (foto real + texto; `--invertida` pone la foto a la derecha), `.tarjetas` (`--cuatro`), `.pasos--tres`, `.fases` (etapas numeradas, solo cuando hay un orden real), `.checks` (`--dos`), `.paneles` + `.panel`, `.beneficios` (lista + imagen en arco) y `.cierre` (franja índigo con frase y botón).
+- Los textos son los mismos de antes, solo cambió la forma. Correcciones de ortografía: "decisiones)", "Preparación", "¿Por qué es importante?".
+- Fotos reales usadas: consultorio-vista, sala-de-espera, consultorio-ventanal, terraza-montanas, consultorio-escritorio.
+- Pendiente: pasar al mismo sistema Talleres empresariales y Talleres de inteligencia emocional.

@@ -40,64 +40,95 @@
     </div>
 </section>
 
-{# ---------- Contenido ---------- #}
-<section class="e-seccion bloque-gris">
-    <div class="e-contenedor e-contenedor--ancho">
-        <div class="e-columna">
-            <div class="e-envoltura">
-                <div class="espacio"></div>
-                {{ m.titulo('¿Tu relación necesita un impulso? ', 'h2', 'titulo-grande--sube titulo-ekit--movil-centro') }}
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <h2 class="titulo-e titulo-e--montserrat titulo-e--20">¿Cuándo Necesitas Terapia de Pareja?</h2>
-                                <div class="texto-gilroy texto-gilroy--normal texto-gilroy--19">
-                                    <p>La terapia de pareja en <strong>CENPAIF</strong> te ofrece las herramientas para fortalecer los lazos y superar los desafíos.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <h2 class="titulo-e titulo-e--manrope">¿Por qué elegir CENPAIF?</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Expertos en relaciones: Nuestro equipo te guiará en la mejora de la comunicación, resolución de conflictos y fortalecimiento del vínculo emocional.</li>
-                                        <li>Enfoque personalizado: Cada pareja es única, por eso adaptamos nuestros tratamientos a tus necesidades específicas.</li>
-                                        <li>Resultados comprobados: Nuestra metodología ha ayudado a numerosas parejas a reconstruir sus relaciones y encontrar la felicidad.</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">¿Qué beneficios obtendrás?</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li><strong>Comunicación efectiva:</strong> Aprenderás a expresar tus sentimientos y necesidades de manera clara y asertiva.</li>
-                                        <li><strong>Resolución de conflictos:</strong> Descubrirás herramientas para manejar desacuerdos de forma constructiva.</li>
-                                        <li><strong>Reconexión emocional:</strong> Fortalecerás el vínculo con tu pareja y recuperarás el bienestar en la convivencia.</li>
-                                        <li><strong>Crecimiento personal:</strong> Desarrollarás habilidades para una vida más plena y satisfactoria.</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">¿Cómo funciona?</h2>
-                                <div class="cita">
-                                    <ol>
-                                        <li><strong>Evaluación inicial:</strong> Identificaremos tus necesidades y estableceremos los objetivos de la terapia.</li>
-                                        <li><strong>Sesiones personalizadas:</strong> Trabajaremos en tus áreas de oportunidad de manera individual y en pareja.</li>
-                                        <li><strong>Talleres virtuales:</strong> Aprenderás técnicas prácticas para mejorar tu relación.</li>
-                                    </ol>
-                                </div>
-                                {{ m.titulo('No esperes más para recuperar la felicidad en tu relación.<br><b> ¡Contáctanos hoy mismo y comienza tu transformación!</b>', 'h2', 'titulo-ekit--centro titulo-ekit--29 titulo-grande--sube') }}
-                                {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
-                            </div>
-                        </div>
-                    </div>
-                </section>
+{# ---------- Cuándo necesitas terapia de pareja (foto real del consultorio) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja quienes">
+        <figure class="quienes__foto quienes__foto--centro">
+            {{ foto('consultorio-ventanal', 'Consultorio de CENPAIF con ventanal a las montañas', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+        <div class="quienes__texto">
+            {{ m.titulo('¿Tu relación necesita un impulso?', 'h2', 'titulo-ekit--verde') }}
+            <p class="quienes__sub">¿Cuándo Necesitas Terapia de Pareja?</p>
+            <div class="texto-gilroy">
+                <p>La terapia de pareja en <strong>CENPAIF</strong> te ofrece las herramientas para fortalecer los lazos y superar los desafíos.</p>
             </div>
         </div>
     </div>
 </section>
-<div class="espacio-final"></div>
+
+{# ---------- Por qué elegir CENPAIF ---------- #}
+<section class="bloque bloque--niebla">
+    <div class="bloque__caja">
+        {{ m.titulo('¿Por qué elegir CENPAIF?', 'h2', 'titulo-ekit--verde') }}
+        <ul class="tarjetas">
+            <li>
+                <h3>Expertos en relaciones</h3>
+                <p>Nuestro equipo te guiará en la mejora de la comunicación, resolución de conflictos y fortalecimiento del vínculo emocional.</p>
+            </li>
+            <li>
+                <h3>Enfoque personalizado</h3>
+                <p>Cada pareja es única, por eso adaptamos nuestros tratamientos a tus necesidades específicas.</p>
+            </li>
+            <li>
+                <h3>Resultados comprobados</h3>
+                <p>Nuestra metodología ha ayudado a numerosas parejas a reconstruir sus relaciones y encontrar la felicidad.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+{# ---------- Beneficios ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja">
+        {{ m.titulo('¿Qué beneficios obtendrás?', 'h2', 'titulo-ekit--verde') }}
+        <ul class="tarjetas tarjetas--cuatro">
+            <li>
+                <h3>Comunicación efectiva</h3>
+                <p>Aprenderás a expresar tus sentimientos y necesidades de manera clara y asertiva.</p>
+            </li>
+            <li>
+                <h3>Resolución de conflictos</h3>
+                <p>Descubrirás herramientas para manejar desacuerdos de forma constructiva.</p>
+            </li>
+            <li>
+                <h3>Reconexión emocional</h3>
+                <p>Fortalecerás el vínculo con tu pareja y recuperarás el bienestar en la convivencia.</p>
+            </li>
+            <li>
+                <h3>Crecimiento personal</h3>
+                <p>Desarrollarás habilidades para una vida más plena y satisfactoria.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+{# ---------- Cómo funciona (pasos en orden) ---------- #}
+<section class="bloque bloque--niebla">
+    <div class="bloque__caja">
+        {{ m.titulo('¿Cómo funciona?', 'h2', 'titulo-ekit--verde') }}
+        <ol class="pasos pasos--tres">
+            <li>
+                <h3>Evaluación inicial</h3>
+                <p>Identificaremos tus necesidades y estableceremos los objetivos de la terapia.</p>
+            </li>
+            <li>
+                <h3>Sesiones personalizadas</h3>
+                <p>Trabajaremos en tus áreas de oportunidad de manera individual y en pareja.</p>
+            </li>
+            <li>
+                <h3>Talleres virtuales</h3>
+                <p>Aprenderás técnicas prácticas para mejorar tu relación.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+{# ---------- Cierre ---------- #}
+<section class="cierre cierre--niebla">
+    <div class="cierre__caja">
+        <h2 class="cierre__frase">No esperes más para recuperar la felicidad en tu relación. <b>¡Contáctanos hoy mismo y comienza tu transformación!</b></h2>
+        {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
+    </div>
+</section>
 
 {% endblock %}

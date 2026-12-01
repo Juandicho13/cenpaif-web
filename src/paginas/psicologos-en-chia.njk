@@ -44,38 +44,34 @@
     </div>
 </section>
 
-{# ---------- Por qué elegir CENPAIF ---------- #}
-<section class="e-seccion bloque-gris">
-    <div class="e-contenedor e-contenedor--ancho">
-        <div class="e-columna">
-            <div class="e-envoltura">
-                <div class="espacio"></div>
-                {{ m.titulo('¿Por qué Elegir Psicólogos en CENPAIF?', 'h2', 'titulo-grande--sube titulo-ekit--movil-centro') }}
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <div class="texto-gilroy texto-gilroy--normal texto-gilroy--19">
-                                    <p>Por su profesionalismo, su efectividad con técnicas psicológicas actualizadas y su empatía y atención personalizada. Con habilitación por secretaria de salud tanto para el servicio virtual como presencial</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                {{ m.titulo('Atención presencial y virtual', 'h2', 'titulo-grande--sube titulo-ekit--movil-centro') }}
-                                <div class="cita">
-                                    <p>En<strong> Cenpaif</strong> brindamos experiencia y flexibilidad para el apoyo profesional que requieras.<br>Tanto Presencial en nuestras instalaciones como Virtual con nuestra Plataforma web especializada que garantiza la seguridad en los encuentros virtuales de telemedicina desde cualquier lugar del mundo.</p>
-                                </div>
-                                {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
-                            </div>
-                        </div>
-                    </div>
-                </section>
+{# ---------- Por qué elegir CENPAIF (foto real del consultorio) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja quienes">
+        <figure class="quienes__foto">
+            {{ foto('consultorio-vista', 'Consultorio de CENPAIF en Chía, con vista a las montañas', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+        <div class="quienes__texto">
+            {{ m.titulo('¿Por qué Elegir Psicólogos en CENPAIF?', 'h2', 'titulo-ekit--verde') }}
+            <div class="texto-gilroy">
+                <p>Por su profesionalismo, su efectividad con técnicas psicológicas actualizadas y su empatía y atención personalizada. Con habilitación por secretaria de salud tanto para el servicio virtual como presencial</p>
             </div>
+        </div>
+    </div>
+</section>
+
+{# ---------- Atención presencial y virtual ---------- #}
+<section class="bloque bloque--niebla">
+    <div class="bloque__caja quienes quienes--invertida">
+        <figure class="quienes__foto quienes__foto--centro">
+            {{ foto('sala-de-espera', 'Sala de espera de CENPAIF', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+        <div class="quienes__texto">
+            {{ m.titulo('Atención presencial y virtual', 'h2', 'titulo-ekit--verde') }}
+            <div class="texto-gilroy">
+                <p>En<strong> Cenpaif</strong> brindamos experiencia y flexibilidad para el apoyo profesional que requieras.</p>
+                <p>Tanto Presencial en nuestras instalaciones como Virtual con nuestra Plataforma web especializada que garantiza la seguridad en los encuentros virtuales de telemedicina desde cualquier lugar del mundo.</p>
+            </div>
+            {{ m.boton('Agenda tu cita', sitio.enlaces.agenda, 'izquierda') }}
         </div>
     </div>
 </section>

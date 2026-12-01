@@ -40,55 +40,70 @@
     </div>
 </section>
 
-{# ---------- Contenido ---------- #}
-<section class="e-seccion bloque-gris">
-    <div class="e-contenedor e-contenedor--ancho">
-        <div class="e-columna">
-            <div class="e-envoltura">
-                <div class="espacio"></div>
-                <div class="fila-vacia ancla"></div>
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <h2 class="titulo-e titulo-e--manrope">Presencial y virtual</h2>
-                                <div class="cita">
-                                    <p>Acompañamiento profesional para reconocerse a si mismo tomando decisiones certeras.</p>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">¿Porqué es importante?</h2>
-                                <div class="cita">
-                                    <p><strong>Beneficios:</strong></p>
-                                    <ul>
-                                        <li><strong>Autoconocimiento:</strong> Descubre tus talentos, intereses y valores.</li>
-                                        <li><strong>Toma de decisiones informadas:</strong> Elige una carrera que te apasione y te permita alcanzar tus metas.</li>
-                                        <li><strong>Prevención del fracaso académico:</strong> Evita cambiar de carrera o abandonar tus estudios.</li>
-                                        <li><strong>Mayor satisfacción laboral:</strong> Encuentra un trabajo que se adapte a tu perfil y te haga feliz.</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">¿Cómo lo hacemos?</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li><strong>Pruebas personalizadas:</strong> Identificamos tus habilidades y preferencias.</li>
-                                        <li>Cartilla material de trabajo.</li>
-                                        <li><strong>Plan de acción claro:</strong>&nbsp;Orientación a padres si lo requieren.</li>
-                                        <li>Identificación de habilidades personales, gustos y preferencias.</li>
-                                        <li>Reconocimiento del perfil profesional y campo laboral.</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">Prepraración para el ingreso a la universidad y a la vida en el exterior.</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Asesorías para presentar pruebas de estado</li>
-                                        <li>Preparación para el ingreso a la universidad</li>
-                                        <li>Capacitación en habilidades para la vida en el exterior.</li>
-                                    </ul>
-                                </div>
-                                {{ m.boton('Escríbenos por WhatsApp', whatsapp('Hola, quiero información sobre la orientación vocacional.')) }}
-                            </div>
-                        </div>
-                    </div>
-                </section>
+{# ---------- Presencial y virtual (foto real del consultorio) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja quienes">
+        <figure class="quienes__foto quienes__foto--centro">
+            {{ foto('consultorio-escritorio', 'Escritorio y zona de atención del consultorio de CENPAIF', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+        <div class="quienes__texto">
+            {{ m.titulo('Presencial y virtual', 'h2', 'titulo-ekit--verde') }}
+            <div class="texto-gilroy">
+                <p>Acompañamiento profesional para reconocerse a si mismo tomando decisiones certeras.</p>
             </div>
+        </div>
+    </div>
+</section>
+
+{# ---------- Por qué es importante ---------- #}
+<section class="bloque bloque--niebla">
+    <div class="bloque__caja">
+        {{ m.titulo('¿Por qué es importante?', 'h2', 'titulo-ekit--verde') }}
+        <p class="quienes__sub tarjetas__sub">Beneficios:</p>
+        <ul class="tarjetas tarjetas--cuatro">
+            <li>
+                <h3>Autoconocimiento</h3>
+                <p>Descubre tus talentos, intereses y valores.</p>
+            </li>
+            <li>
+                <h3>Toma de decisiones informadas</h3>
+                <p>Elige una carrera que te apasione y te permita alcanzar tus metas.</p>
+            </li>
+            <li>
+                <h3>Prevención del fracaso académico</h3>
+                <p>Evita cambiar de carrera o abandonar tus estudios.</p>
+            </li>
+            <li>
+                <h3>Mayor satisfacción laboral</h3>
+                <p>Encuentra un trabajo que se adapte a tu perfil y te haga feliz.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+{# ---------- Cómo lo hacemos y preparación para la universidad ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja paneles">
+        <div class="panel">
+            <h3>¿Cómo lo hacemos?</h3>
+            <ul class="checks">
+                <li><strong>Pruebas personalizadas:</strong> Identificamos tus habilidades y preferencias.</li>
+                <li>Cartilla material de trabajo.</li>
+                <li><strong>Plan de acción claro:</strong> Orientación a padres si lo requieren.</li>
+                <li>Identificación de habilidades personales, gustos y preferencias.</li>
+                <li>Reconocimiento del perfil profesional y campo laboral.</li>
+            </ul>
+        </div>
+        <div class="panel">
+            <h3>Preparación para el ingreso a la universidad y a la vida en el exterior.</h3>
+            <ul class="checks">
+                <li>Asesorías para presentar pruebas de estado</li>
+                <li>Preparación para el ingreso a la universidad</li>
+                <li>Capacitación en habilidades para la vida en el exterior.</li>
+            </ul>
+        </div>
+        <div class="paneles__boton">
+            {{ m.boton('Escríbenos por WhatsApp', whatsapp('Hola, quiero información sobre la orientación vocacional.')) }}
         </div>
     </div>
 </section>

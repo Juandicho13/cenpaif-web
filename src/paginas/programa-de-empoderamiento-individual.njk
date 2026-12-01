@@ -37,79 +37,92 @@
     </div>
 </section>
 
-{# ---------- Contenido ---------- #}
-<section class="e-seccion bloque-gris">
-    <div class="e-contenedor e-contenedor--ancho">
-        <div class="e-columna">
-            <div class="e-envoltura">
-                <div class="espacio"></div>
-                <div class="fila-vacia ancla"></div>
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <h2 class="titulo-e titulo-e--manrope">Programa de Empoderamiento individual</h2>
-                                <div class="cita">
-                                    <p>Es un proceso de crecimiento personal. Con técnicas de la neurociencia, psicología positiva y terapias de tercera generación como mind fullness.</p>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">1. Valoración</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Establecer metas claras</li>
-                                        <li>Identificar propósito personal</li>
-                                        <li>Priorizar lo importante</li>
-                                        <li>Reconocimiento de Tu estado emocional actual.</li>
-                                        <li>Identificar lo que bloquea el crecimiento</li>
-                                        <li>Reconocer Situaciones y patrones de comportamiento que generen malestar o bloqueo O Dificultades o retos en tus relaciones interpersonales y con el dinero</li>
-                                        <li>Identificar Fortalezas y áreas de mejora</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">2. Sanación / Liberación emocional</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Soltar lo que duele y sanar, procesar heridas emocionales o experiencias pasadas</li>
-                                        <li>Identificar creencias limitantes</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">3. Fortalecimiento</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Desarrollar habilidades internas y externas</li>
-                                        <li>Construir autoestima y autoconfianza</li>
-                                        <li>Desarrollar disciplina y hábitos</li>
-                                        <li>Mejorar habilidades básicas y avanzadas (comunicación, límites, toma de decisione</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">4. Empoderamiento</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Llevar todo a acción sostenida en la vida real, Re-Programar ideas (Cambiar narrativa interna y Desarrollar mentalidad de crecimiento).</li>
-                                        <li>Tomar decisiones alineadas con tus valores.</li>
-                                        <li>Actuar con seguridad en distintos contextos</li>
-                                        <li>Crear cambios concretos de estilos de vida</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope">Beneficios del proceso</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Mayor seguridad y confianza en ti mismo/a</li>
-                                        <li>Mejor gestión emocional ante situaciones difíciles</li>
-                                        <li>Relaciones más sanas y equilibradas</li>
-                                        <li>Claridad en tus metas y propósito personal</li>
-                                        <li>Desarrollo de habilidades para afrontar retos de la vida</li>
-                                        <li>Éxito en tus áreas de la vida, familiar, social, laboral y financiero.</li>
-                                    </ul>
-                                </div>
-                                {{ m.titulo('Dirigido por una psicóloga con maestría en terapias de tercera generación y coach ontológico.', 'h2', 'titulo-ekit--centro titulo-ekit--29 titulo-grande--sube') }}
-                                {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
-                            </div>
-                        </div>
-                    </div>
-                </section>
+{# ---------- Qué es el programa (foto real de la terraza) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja quienes">
+        <figure class="quienes__foto quienes__foto--centro">
+            {{ foto('terraza-montanas', 'Terraza del edificio de CENPAIF, con vista a las montañas de Chía', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+        <div class="quienes__texto">
+            {{ m.titulo('Programa de Empoderamiento individual', 'h2', 'titulo-ekit--verde') }}
+            <div class="texto-gilroy">
+                <p>Es un proceso de crecimiento personal. Con técnicas de la neurociencia, psicología positiva y terapias de tercera generación como mind fullness.</p>
             </div>
         </div>
     </div>
 </section>
-<div class="espacio-final"></div>
+
+{# ---------- Las cuatro etapas, en orden ---------- #}
+<section class="bloque bloque--niebla" aria-label="Etapas del programa">
+    <div class="bloque__caja">
+        <ol class="fases">
+            <li>
+                <h3>Valoración</h3>
+                <ul class="checks">
+                    <li>Establecer metas claras</li>
+                    <li>Identificar propósito personal</li>
+                    <li>Priorizar lo importante</li>
+                    <li>Reconocimiento de Tu estado emocional actual.</li>
+                    <li>Identificar lo que bloquea el crecimiento</li>
+                    <li>Reconocer Situaciones y patrones de comportamiento que generen malestar o bloqueo O Dificultades o retos en tus relaciones interpersonales y con el dinero</li>
+                    <li>Identificar Fortalezas y áreas de mejora</li>
+                </ul>
+            </li>
+            <li>
+                <h3>Sanación / Liberación emocional</h3>
+                <ul class="checks">
+                    <li>Soltar lo que duele y sanar, procesar heridas emocionales o experiencias pasadas</li>
+                    <li>Identificar creencias limitantes</li>
+                </ul>
+            </li>
+            <li>
+                <h3>Fortalecimiento</h3>
+                <ul class="checks">
+                    <li>Desarrollar habilidades internas y externas</li>
+                    <li>Construir autoestima y autoconfianza</li>
+                    <li>Desarrollar disciplina y hábitos</li>
+                    <li>Mejorar habilidades básicas y avanzadas (comunicación, límites, toma de decisiones)</li>
+                </ul>
+            </li>
+            <li>
+                <h3>Empoderamiento</h3>
+                <ul class="checks">
+                    <li>Llevar todo a acción sostenida en la vida real, Re-Programar ideas (Cambiar narrativa interna y Desarrollar mentalidad de crecimiento).</li>
+                    <li>Tomar decisiones alineadas con tus valores.</li>
+                    <li>Actuar con seguridad en distintos contextos</li>
+                    <li>Crear cambios concretos de estilos de vida</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</section>
+
+{# ---------- Beneficios (con la ilustración de Claudia saludando) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja beneficios">
+        <div>
+            {{ m.titulo('Beneficios del proceso', 'h2', 'titulo-ekit--verde') }}
+            <ul class="checks">
+                <li>Mayor seguridad y confianza en ti mismo/a</li>
+                <li>Mejor gestión emocional ante situaciones difíciles</li>
+                <li>Relaciones más sanas y equilibradas</li>
+                <li>Claridad en tus metas y propósito personal</li>
+                <li>Desarrollo de habilidades para afrontar retos de la vida</li>
+                <li>Éxito en tus áreas de la vida, familiar, social, laboral y financiero.</li>
+            </ul>
+        </div>
+        <figure class="beneficios__foto">
+            {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz', { tamanos: '(max-width: 1024px) 380px, 420px' }) }}
+        </figure>
+    </div>
+</section>
+
+{# ---------- Cierre ---------- #}
+<section class="cierre">
+    <div class="cierre__caja">
+        <h2 class="cierre__frase">Dirigido por una psicóloga con maestría en terapias de tercera generación y coach ontológico.</h2>
+        {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
+    </div>
+</section>
 
 {% endblock %}
