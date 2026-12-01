@@ -1,0 +1,201 @@
+/* ---------- Recorrido horizontal (Sobre Nosotros) ----------
+   Base (celular, tableta, sin JavaScript o con movimiento reducido): los paneles van en una
+   fila que se desliza con el dedo, con imán en cada panel.
+   Con html.con-recorrido (computador, lo activa sitio.js): la sección mide más que la pantalla,
+   su contenido se queda fijo y la fila se mueve de derecha a izquierda al bajar. Solo se anima
+   transform, que es lo que el navegador mueve más suave. */
+.recorrido {
+    background-color: #fff;
+}
+
+.recorrido__fijo {
+    padding: 70px 0;
+}
+
+.recorrido__caja {
+    display: grid;
+    gap: 40px;
+}
+
+.recorrido .historia__retrato {
+    width: min(70vw, 320px);
+    margin: 0 auto;
+}
+
+.recorrido__ventana {
+    min-width: 0;
+}
+
+.recorrido__pista {
+    display: flex;
+    gap: 20px;
+    padding: 10px 20px 26px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.recorrido__pista::-webkit-scrollbar {
+    display: none;
+}
+
+.recorrido__panel {
+    flex: none;
+    width: min(82vw, 340px);
+    scroll-snap-align: start;
+    border-radius: 32px;
+}
+
+.recorrido__panel--texto {
+    width: min(86vw, 520px);
+    padding: 8px 4px;
+}
+
+.recorrido__panel--texto p {
+    margin: 24px 0 0;
+    color: var(--tinta);
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+.recorrido__panel--hito {
+    padding: 18px 18px 26px;
+    border: 1px solid var(--lavanda-bruma);
+    background-color: var(--lavanda-niebla);
+}
+
+.recorrido__panel--hito figure {
+    margin: 0 0 20px;
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.recorrido__panel--hito img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+.recorrido__panel--hito h3 {
+    margin: 0 8px 6px;
+    color: var(--indigo);
+    font-family: var(--letra-texto);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.recorrido__panel--hito p {
+    margin: 0 8px;
+    color: var(--gris-texto);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.recorrido__panel--cita {
+    display: flex;
+    align-items: center;
+    width: min(86vw, 460px);
+    padding: 34px 32px;
+    background: radial-gradient(circle at 90% 0%, #4a47a8 0%, var(--indigo) 60%);
+}
+
+.recorrido__panel--cita p {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.recorrido__barra {
+    display: none;
+}
+
+/* ----- Computador: sección fija y fila que avanza con el scroll ----- */
+@media (min-width: 1025px) {
+    .con-recorrido .recorrido {
+        height: calc(100vh + var(--largo, 0px));
+    }
+
+    .con-recorrido .recorrido__fijo {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        height: 100vh;
+        padding: 90px 0 0;
+        overflow: hidden;
+    }
+
+    .recorrido__caja {
+        grid-template-columns: 380px minmax(0, 1fr);
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding-left: max(40px, calc(50vw - 570px));
+    }
+
+    .recorrido .historia__retrato {
+        width: 100%;
+        margin: 0;
+    }
+
+    .recorrido__pista {
+        gap: 28px;
+        padding: 20px 0 30px;
+    }
+
+    /* La ventana recorta la fila: los paneles se desvanecen antes de llegar al retrato */
+    .con-recorrido .recorrido__ventana {
+        overflow: hidden;
+        padding-left: 6px;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px);
+        mask-image: linear-gradient(90deg, transparent 0, #000 56px);
+    }
+
+    .con-recorrido .recorrido__pista {
+        padding-left: 50px;
+        overflow: visible;
+        scroll-snap-type: none;
+        width: max-content;
+        padding-right: max(40px, calc(50vw - 570px));
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .recorrido__panel {
+        width: 340px;
+    }
+
+    .recorrido__panel--texto {
+        width: 520px;
+        align-self: center;
+    }
+
+    .recorrido__panel--cita {
+        width: 460px;
+    }
+
+    .con-recorrido .recorrido__barra {
+        display: block;
+        width: min(520px, 60%);
+        height: 4px;
+        margin: 10px 0 0 56px;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: var(--lavanda-bruma);
+    }
+
+    .recorrido__barra span {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--lavanda), var(--indigo));
+        transform: scaleX(0);
+        transform-origin: left;
+        will-change: transform;
+    }
+}

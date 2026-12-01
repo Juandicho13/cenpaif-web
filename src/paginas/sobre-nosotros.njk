@@ -31,54 +31,45 @@
     </div>
 </section>
 
-{# ---------- La historia: el retrato se queda fijo mientras el texto avanza con el scroll ---------- #}
-<section class="bloque bloque--blanco historia">
-    <div class="bloque__caja historia__caja">
-        <div class="historia__fija">
-            <figure class="historia__retrato" data-aparece>
-                {{ foto('dra-claudia-consultorio', 'Dra. Claudia Yolima Díaz, psicóloga de CENPAIF, en su consultorio', { tamanos: '(max-width: 1024px) 80vw, 420px' }) }}
+{# ---------- La historia avanza de izquierda a derecha ----------
+   En computador la sección se queda quieta en pantalla y, al bajar con el scroll, los paneles
+   pasan de derecha a izquierda (sitio.js). En celular y tableta se deslizan con el dedo. #}
+<section class="recorrido" data-recorrido aria-label="Nuestro equipo y su formación">
+    <div class="recorrido__fijo">
+        <div class="recorrido__caja">
+            <figure class="historia__retrato">
+                {{ foto('dra-claudia-consultorio', 'Dra. Claudia Yolima Díaz, psicóloga de CENPAIF, en su consultorio', { tamanos: '(max-width: 1024px) 70vw, 380px' }) }}
                 <figcaption>
                     <strong>Dra. Claudia Yolima Díaz</strong>
                     <span>Psicóloga, Chía</span>
                 </figcaption>
             </figure>
-        </div>
-        <div class="historia__pasos">
-            <div class="historia__paso" data-aparece>
-                {{ m.titulo('Nuestro Equipo de Psicología Profesional', 'h2', 'titulo-ekit--verde') }}
-                <p class="historia__grande">Nuestro equipo está formado por psicólogos altamente capacitados, con estudios en Terapias de Tercera Generación de la Universidad de Valencia, España, y especialización en inteligencia emocional en la universidad de Carolina del Norte en Estados Unidos.</p>
-            </div>
-
-            {# Línea de formación: se va llenando al bajar (sitio.js pone --avance) #}
-            <ol class="linea" data-linea>
-                <li data-aparece>
-                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('estrella') }}</span>
-                    <figure class="linea__objeto">{{ foto('objeto-diploma', 'Diploma, birrete y una naranja de Valencia', { tamanos: '160px' }) }}</figure>
-                    <div class="linea__texto">
-                    <h3>Terapias de Tercera Generación</h3>
-                    <p>Universidad de Valencia, España</p>
-                    </div>
-                </li>
-                <li data-aparece>
-                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('sonrisa') }}</span>
-                    <figure class="linea__objeto">{{ foto('objeto-corazon-cerebro', 'Un corazón y un cerebro unidos sobre un libro abierto', { tamanos: '160px' }) }}</figure>
-                    <div class="linea__texto">
-                    <h3>Inteligencia emocional</h3>
-                    <p>Universidad de Carolina del Norte, Estados Unidos</p>
-                    </div>
-                </li>
-                <li data-aparece>
-                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('hoja') }}</span>
-                    <figure class="linea__objeto">{{ foto('objeto-piedras', 'Piedras en equilibrio, una hoja y una vela', { tamanos: '160px' }) }}</figure>
-                    <div class="linea__texto">
-                    <h3>Enfoque cognitivo conductual</h3>
-                    <p>Mindfulness, aceptación y compromiso</p>
-                    </div>
-                </li>
-            </ol>
-
-            <div class="historia__paso historia__paso--cita" data-aparece>
-                <p>Con un enfoque de terapia cognitiva conductual y técnicas cómo mindfulness, aceptación y compromiso, adaptamos cada sesión a las necesidades individuales para ayudarte a aceptar y adaptarte, creando un impacto positivo en tu calidad de vida.</p>
+            <div class="recorrido__ventana">
+                <div class="recorrido__pista">
+                    <article class="recorrido__panel recorrido__panel--texto">
+                        {{ m.titulo('Nuestro Equipo de Psicología Profesional', 'h2', 'titulo-ekit--verde') }}
+                        <p>Nuestro equipo está formado por psicólogos altamente capacitados, con estudios en Terapias de Tercera Generación de la Universidad de Valencia, España, y especialización en inteligencia emocional en la universidad de Carolina del Norte en Estados Unidos.</p>
+                    </article>
+                    <article class="recorrido__panel recorrido__panel--hito">
+                        <figure>{{ foto('objeto-diploma', 'Diploma, birrete y una naranja de Valencia', { tamanos: '320px' }) }}</figure>
+                        <h3>Terapias de Tercera Generación</h3>
+                        <p>Universidad de Valencia, España</p>
+                    </article>
+                    <article class="recorrido__panel recorrido__panel--hito">
+                        <figure>{{ foto('objeto-corazon-cerebro', 'Un corazón y un cerebro unidos sobre un libro abierto', { tamanos: '320px' }) }}</figure>
+                        <h3>Inteligencia emocional</h3>
+                        <p>Universidad de Carolina del Norte, Estados Unidos</p>
+                    </article>
+                    <article class="recorrido__panel recorrido__panel--hito">
+                        <figure>{{ foto('objeto-piedras', 'Piedras en equilibrio, una hoja y una vela', { tamanos: '320px' }) }}</figure>
+                        <h3>Enfoque cognitivo conductual</h3>
+                        <p>Mindfulness, aceptación y compromiso</p>
+                    </article>
+                    <article class="recorrido__panel recorrido__panel--cita">
+                        <p>Con un enfoque de terapia cognitiva conductual y técnicas cómo mindfulness, aceptación y compromiso, adaptamos cada sesión a las necesidades individuales para ayudarte a aceptar y adaptarte, creando un impacto positivo en tu calidad de vida.</p>
+                    </article>
+                </div>
+                <div class="recorrido__barra" aria-hidden="true"><span></span></div>
             </div>
         </div>
     </div>

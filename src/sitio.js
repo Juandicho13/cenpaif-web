@@ -307,3 +307,53 @@
     window.addEventListener('resize', medir);
     medir();
 })();
+
+// Recorrido horizontal ([data-recorrido]): en computador la sección queda fija y la fila de paneles
+// avanza de derecha a izquierda al bajar. El movimiento se suaviza cuadro a cuadro (no salta con la rueda).
+(function () {
+    var seccion = document.querySelector('[data-recorrido]');
+    if (!seccion) return;
+    var pista = seccion.querySelector('.recorrido__pista');
+    var ventana = seccion.querySelector('.recorrido__ventana');
+    var barra = seccion.querySelector('.recorrido__barra span');
+    var ancho = window.matchMedia('(min-width: 1025px) and (min-height: 620px)');
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var largo = 0, meta = 0, actual = 0, cuadro = null, activo = false;
+
+    function preparar() {
+        activo = ancho.matches && !quieto.matches;
+        document.documentElement.classList.toggle('con-recorrido', activo);
+        if (!activo) {
+            pista.style.transform = '';
+            seccion.style.removeProperty('--largo');
+            return;
+        }
+        largo = Math.max(0, pista.scrollWidth - ventana.clientWidth);
+        seccion.style.setProperty('--largo', largo + 'px');
+        leer();
+        actual = meta;
+        pintar();
+    }
+    function leer() {
+        var tope = seccion.getBoundingClientRect().top;
+        meta = Math.max(0, Math.min(1, largo ? -tope / largo : 0));
+    }
+    function pintar() {
+        pista.style.transform = 'translate3d(' + (-actual * largo).toFixed(1) + 'px,0,0)';
+        if (barra) barra.style.transform = 'scaleX(' + actual.toFixed(4) + ')';
+    }
+    function animar() {
+        actual += (meta - actual) * 0.12;
+        if (Math.abs(meta - actual) < 0.0004) { actual = meta; pintar(); cuadro = null; return; }
+        pintar();
+        cuadro = requestAnimationFrame(animar);
+    }
+    window.addEventListener('scroll', function () {
+        if (!activo) return;
+        leer();
+        if (!cuadro) cuadro = requestAnimationFrame(animar);
+    }, { passive: true });
+    window.addEventListener('resize', preparar);
+    window.addEventListener('load', preparar);
+    preparar();
+})();

@@ -1163,3 +1163,4 @@ Míralo en el celular: <dirección de la vista previa>
 - `[data-aparece]` se puede poner en cualquier bloque de cualquier página.
 - "Re.descubre tu valor" ahora es "Redescubre tu valor".
 - Línea de formación con objetos ilustrados (`objeto-diploma`, `objeto-corazon-cerebro`, `objeto-piedras`) dentro de cada tarjeta; entran girando y se asientan.
+- Sobre Nosotros: la historia ahora avanza de izquierda a derecha (`21-recorrido.css` y `[data-recorrido]` en `sitio.js`). En computador la sección queda fija y la fila se mueve con el scroll, suavizada cuadro a cuadro y solo con `transform`; en celular y tableta se desliza con el dedo. La línea vertical (`.linea`) quedó sin uso.
