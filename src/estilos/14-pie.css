@@ -7,13 +7,57 @@
 
 .pie__caja {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px 32px;
+    gap: 14px;
     max-width: 1140px;
     margin: 0 auto;
-    padding: 34px 20px 26px;
+    padding: 52px 20px 34px;
+    text-align: center;
+}
+
+.pie__lema {
+    margin: -6px 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+}
+
+/* Redes en círculos, como en GestandoValor */
+.pie__redes {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 14px 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.pie__redes a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.75);
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.pie__redes a:hover,
+.pie__redes a:focus-visible {
+    border-color: var(--lavanda);
+    background-color: var(--lavanda);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.pie__redes svg {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
 }
 
 .pie__nombre {
@@ -28,6 +72,7 @@
 .pie__enlaces {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px 26px;
     margin: 0;
     padding: 0;

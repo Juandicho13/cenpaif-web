@@ -1132,3 +1132,4 @@ Míralo en el celular: <dirección de la vista previa>
 - Las tarjetas de servicios quedan en 6: dos filas de tres en computador, dos columnas en tableta, una en celular, todas 16:9.
 - Se quitó "juveniles" de la portada y "Psicología Infantil y Juvenil" de Psicólogos en Chía, y "infantil y juvenil" de las descripciones para Google.
 - Símbolo de WhatsApp: ahora es la forma oficial (`src/iconos/whatsapp.svg`).
+- Pie: redes en círculos (WhatsApp, Instagram y Facebook) centradas, como en GestandoValor (`.pie__redes` en `14-pie.css`).

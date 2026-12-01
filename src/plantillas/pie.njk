@@ -66,6 +66,13 @@
 <footer class="pie">
     <div class="pie__caja">
         <p class="pie__nombre">CENPAIF</p>
+        <p class="pie__lema">Centro Psicológico de Atención Integral Familiar y Empresarial</p>
+        <ul class="pie__redes">
+            <li><a href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ icono('whatsapp') }}</a></li>
+            {% for r in sitio.redes %}{% if r.icono == 'instagram' or r.icono == 'facebook' %}
+            <li><a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}">{{ icono(r.icono) }}</a></li>
+            {% endif %}{% endfor %}
+        </ul>
         <nav aria-label="Enlaces del pie">
             <ul class="pie__enlaces">
                 <li><a href="/alquiler-de-oficina-por-horas/">Alquiler de oficinas</a></li>

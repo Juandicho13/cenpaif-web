@@ -19,8 +19,8 @@ export const sitio = {
         comoLlegar: 'https://www.google.com/maps?cid=14521195418546587632'
     },
     redes: [
-        { nombre: 'Facebook', icono: 'facebook', url: 'https://www.facebook.com/1962076727412535' },
         { nombre: 'Instagram', icono: 'instagram', url: 'https://www.instagram.com/psicologa.claudiadiaz/' },
+        { nombre: 'Facebook', icono: 'facebook', url: 'https://www.facebook.com/1962076727412535' },
         { nombre: 'LinkedIn', icono: 'linkedin', url: 'https://www.linkedin.com/in/cenpaif' },
         { nombre: 'YouTube', icono: 'youtube', url: 'https://www.youtube.com/channel/UCSjZLQ6vsG7_ZXHl185ZrUQ' }
     ],
