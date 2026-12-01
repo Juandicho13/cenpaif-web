@@ -14,7 +14,7 @@
     inset: 0;
     opacity: 0;
     transform: scale(1.06);
-    transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: opacity 1.1s ease-in-out, transform 1.1s ease-in-out;
 }
 
 .cambio__capa--activa {
@@ -104,47 +104,74 @@
 
 .cambio__botones button[data-ver="animada"][aria-pressed="false"] {
     color: #fff;
-    background: linear-gradient(110deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.1) 100%) no-repeat;
-    background-size: 250% 100%;
-    box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.5);
-    animation: destello-boton 2.8s ease-in-out infinite;
+    animation: halo-boton 3.2s ease-out infinite;
+}
+
+/* Franja de luz: entra desde fuera del botón, lo cruza completo y sale; nunca se corta */
+.cambio__botones button[data-ver="animada"][aria-pressed="false"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-120%) skewX(-12deg);
+    pointer-events: none;
+    animation: franja-boton 3.2s ease-in-out infinite;
 }
 
 .cambio__botones button[data-ver="animada"][aria-pressed="false"] .cambio__chispa {
-    animation: chispa 2.8s ease-in-out infinite;
+    animation: chispa 3.2s ease-in-out infinite;
 }
 
-@keyframes destello-boton {
-    0% { background-position: 120% 0; box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.45); }
-    55% { background-position: -30% 0; box-shadow: 0 0 0 9px rgba(255, 233, 168, 0); }
-    100% { background-position: -30% 0; box-shadow: 0 0 0 0 rgba(255, 233, 168, 0); }
+@keyframes franja-boton {
+    0% { transform: translateX(-120%) skewX(-12deg); opacity: 0; }
+    10% { opacity: 1; }
+    45% { opacity: 1; }
+    55%, 100% { transform: translateX(290%) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes halo-boton {
+    0% { box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.5); }
+    60% { box-shadow: 0 0 0 12px rgba(255, 233, 168, 0); }
+    100% { box-shadow: 0 0 0 12px rgba(255, 233, 168, 0); }
 }
 
 @keyframes chispa {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    30% { transform: scale(1.35) rotate(20deg); }
-    60% { transform: scale(0.9) rotate(-8deg); }
+    0%, 55%, 100% { transform: scale(1) rotate(0deg); }
+    18% { transform: scale(1.4) rotate(22deg); }
+    36% { transform: scale(0.92) rotate(-8deg); }
 }
 
+/* Destello sobre la ilustración: una franja ancha que cruza todo el arco y se apaga al salir */
 .cambio__capa[data-capa="animada"]::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 65%);
-    transform: translateX(-120%);
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 70%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: translateX(-130%) skewX(-14deg);
+    opacity: 0;
     pointer-events: none;
 }
 
 .cambio__capa--activa[data-capa="animada"]::after {
-    animation: destello-arco 1.3s 0.35s ease-out 1;
+    animation: destello-arco 1.9s 0.5s cubic-bezier(0.4, 0, 0.2, 1) 1 both;
 }
 
 @keyframes destello-arco {
-    to { transform: translateX(120%); }
+    0% { transform: translateX(-130%) skewX(-14deg); opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(260%) skewX(-14deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cambio__botones button[data-ver="animada"][aria-pressed="false"],
+    .cambio__botones button[data-ver="animada"][aria-pressed="false"]::after,
     .cambio__botones button[data-ver="animada"][aria-pressed="false"] .cambio__chispa,
     .cambio__capa--activa[data-capa="animada"]::after {
         animation: none;
