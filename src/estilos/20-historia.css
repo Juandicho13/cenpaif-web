@@ -289,3 +289,55 @@
         --avance: 1 !important;
     }
 }
+
+/* Objetos ilustrados de la línea de formación: entran girando un poco y se asientan */
+.linea li {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 26px 20px 20px;
+}
+
+.linea__objeto {
+    flex: none;
+    width: 132px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 14px 30px rgba(43, 40, 112, 0.14);
+}
+
+.linea__objeto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 1.2s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.con-movimiento .linea li:not(.visto) .linea__objeto img {
+    transform: scale(1.35) rotate(-8deg);
+}
+
+.linea li:hover .linea__objeto img {
+    transform: scale(1.06);
+    transition-delay: 0s;
+}
+
+@media (max-width: 767px) {
+    .linea li {
+        gap: 16px;
+        padding: 14px 18px 14px 14px;
+    }
+
+    .linea__objeto {
+        width: 88px;
+        border-radius: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .con-movimiento .linea li:not(.visto) .linea__objeto img {
+        transform: none;
+    }
+}

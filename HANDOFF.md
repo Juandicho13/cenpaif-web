@@ -1162,3 +1162,4 @@ Míralo en el celular: <dirección de la vista previa>
 - `20-historia.css`: `.historia`, `.linea` (línea de formación que se llena con `--avance`) y `[data-aparece]` (bloques que entran al llegar a la pantalla). El script está al final de `sitio.js`; solo oculta los bloques si cargó (`html.con-movimiento`).
 - `[data-aparece]` se puede poner en cualquier bloque de cualquier página.
 - "Re.descubre tu valor" ahora es "Redescubre tu valor".
+- Línea de formación con objetos ilustrados (`objeto-diploma`, `objeto-corazon-cerebro`, `objeto-piedras`) dentro de cada tarjeta; entran girando y se asientan.
