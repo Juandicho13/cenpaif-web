@@ -1,0 +1,291 @@
+/* ---------- Sobre Nosotros como historia que avanza con el scroll ----------
+   - .historia: el retrato queda fijo (sticky) a la izquierda y el texto pasa a la derecha.
+   - .linea: línea de formación que se llena al bajar (--avance, de 0 a 1, lo pone sitio.js).
+   - [data-aparece]: cualquier bloque que entra con un movimiento suave al llegar a la pantalla.
+     Solo se oculta si el script cargó (html.con-movimiento), así sin JavaScript todo se ve. */
+
+.con-movimiento [data-aparece] {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.con-movimiento [data-aparece].visto {
+    opacity: 1;
+    transform: none;
+}
+
+.historia__caja {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+    gap: 72px;
+}
+
+.historia__fija {
+    position: sticky;
+    top: 130px;
+}
+
+.historia__retrato {
+    position: relative;
+    width: min(100%, 420px);
+    margin: 0;
+}
+
+.historia__retrato::before {
+    content: "";
+    position: absolute;
+    inset: -18px -18px 26px 26px;
+    z-index: 0;
+    border-radius: 999px 999px 40px 40px;
+    background: linear-gradient(160deg, var(--lavanda-bruma), #fff 70%);
+}
+
+.historia__retrato img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 999px 999px 32px 32px;
+    box-shadow: 0 30px 60px rgba(43, 40, 112, 0.18);
+}
+
+.con-movimiento .historia__retrato[data-aparece] {
+    transform: translateY(34px) scale(0.96);
+}
+
+.con-movimiento .historia__retrato[data-aparece].visto {
+    transform: none;
+}
+
+.historia__retrato figcaption {
+    position: absolute;
+    right: -18px;
+    bottom: 34px;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background-color: #fff;
+    box-shadow: 0 18px 40px rgba(29, 27, 69, 0.2);
+    color: var(--indigo);
+    font-size: 15px;
+    line-height: 1.3;
+}
+
+.historia__retrato figcaption span {
+    color: var(--gris-texto);
+    font-size: 14px;
+}
+
+.historia__pasos {
+    display: grid;
+    gap: 56px;
+    padding: 30px 0 60px;
+}
+
+.historia__grande {
+    margin: 26px 0 0;
+    color: var(--tinta);
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.historia__paso--cita {
+    padding: 34px 36px;
+    border-radius: 32px;
+    background: radial-gradient(circle at 90% 0%, #4a47a8 0%, var(--indigo) 60%);
+}
+
+.historia__paso--cita p {
+    margin: 0;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+/* Línea de formación */
+.linea {
+    --avance: 0;
+    position: relative;
+    display: grid;
+    gap: 44px;
+    margin: 0;
+    padding: 6px 0 6px 92px;
+    list-style: none;
+}
+
+.linea::before,
+.linea::after {
+    content: "";
+    position: absolute;
+    left: 31px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px;
+    background-color: var(--lavanda-bruma);
+}
+
+.linea::after {
+    background: linear-gradient(180deg, var(--lavanda), var(--indigo));
+    transform: scaleY(var(--avance));
+    transform-origin: top;
+}
+
+.linea li {
+    position: relative;
+    padding: 24px 28px;
+    border: 1px solid var(--lavanda-bruma);
+    border-radius: 24px;
+    background-color: var(--lavanda-niebla);
+}
+
+.con-movimiento .linea li[data-aparece] {
+    transform: translateX(40px);
+}
+
+.con-movimiento .linea li[data-aparece].visto {
+    transform: none;
+}
+
+.linea__punto {
+    position: absolute;
+    left: -92px;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-top: -32px;
+    border: 3px solid var(--lavanda-bruma);
+    border-radius: 50%;
+    background-color: #fff;
+    color: var(--lavanda);
+    transition: background-color 0.6s 0.25s, color 0.6s 0.25s, border-color 0.6s 0.25s, transform 0.6s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.con-movimiento .linea li:not(.visto) .linea__punto {
+    transform: scale(0.6);
+}
+
+.linea li.visto .linea__punto {
+    border-color: var(--indigo);
+    background-color: var(--indigo);
+    color: #fff;
+}
+
+.linea__punto svg {
+    width: 28px;
+    height: 28px;
+}
+
+.linea h3 {
+    margin: 0 0 4px;
+    color: var(--indigo);
+    font-family: var(--letra-texto);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.linea p {
+    margin: 0;
+    color: var(--gris-texto);
+    font-size: 16px;
+}
+
+/* Fotos del espacio: entran una tras otra y en escalera */
+.con-movimiento .espacio-fotos--escalera li:nth-child(2) { transition-delay: 0.15s; }
+.con-movimiento .espacio-fotos--escalera li:nth-child(3) { transition-delay: 0.3s; }
+
+@media (min-width: 1025px) {
+    .espacio-fotos--escalera li:nth-child(2) { margin-top: 44px; }
+    .espacio-fotos--escalera li:nth-child(3) { margin-top: 88px; }
+}
+
+@media (max-width: 1024px) {
+    .historia__caja {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .historia__fija {
+        position: static;
+    }
+
+    .historia__retrato {
+        width: min(100%, 340px);
+        margin: 0 auto;
+    }
+
+    .historia__pasos {
+        gap: 40px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .historia__retrato figcaption {
+        right: -8px;
+        bottom: 22px;
+    }
+
+    .historia__grande {
+        font-size: 18px;
+    }
+
+    .historia__paso--cita {
+        padding: 26px 22px;
+    }
+
+    .historia__paso--cita p {
+        font-size: 17px;
+    }
+
+    .linea {
+        gap: 26px;
+        padding-left: 70px;
+    }
+
+    .linea::before,
+    .linea::after {
+        left: 23px;
+    }
+
+    .linea__punto {
+        left: -70px;
+        width: 50px;
+        height: 50px;
+        margin-top: -25px;
+    }
+
+    .linea__punto svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .linea li {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .con-movimiento [data-aparece],
+    .con-movimiento .linea li[data-aparece],
+    .con-movimiento .historia__retrato[data-aparece] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .linea {
+        --avance: 1 !important;
+    }
+}

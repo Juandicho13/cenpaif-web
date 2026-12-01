@@ -31,44 +31,78 @@
     </div>
 </section>
 
-{# ---------- Nuestro equipo ---------- #}
-<section class="bloque bloque--blanco">
-    <div class="bloque__caja quienes">
-        <figure class="quienes__foto quienes__foto--retrato">
-            {{ foto('dra-claudia-retrato', 'Dra. Claudia Yolima Díaz, psicóloga de CENPAIF', { tamanos: '(max-width: 1024px) 92vw, 480px' }) }}
-        </figure>
-        <div class="quienes__texto">
-            {{ m.titulo('Nuestro Equipo de Psicología Profesional', 'h2', 'titulo-ekit--verde') }}
-            <div class="texto-gilroy">
-                <p>Nuestro equipo está formado por psicólogos altamente capacitados, con estudios en Terapias de Tercera Generación de la Universidad de Valencia, España, y especialización en inteligencia emocional en la universidad de Carolina del Norte en Estados Unidos. Con un enfoque de terapia cognitiva conductual y técnicas cómo mindfulness, aceptación y compromiso, adaptamos cada sesión a las necesidades individuales para ayudarte a aceptar y adaptarte, creando un impacto positivo en tu calidad de vida.</p>
+{# ---------- La historia: el retrato se queda fijo mientras el texto avanza con el scroll ---------- #}
+<section class="bloque bloque--blanco historia">
+    <div class="bloque__caja historia__caja">
+        <div class="historia__fija">
+            <figure class="historia__retrato" data-aparece>
+                {{ foto('dra-claudia-consultorio', 'Dra. Claudia Yolima Díaz, psicóloga de CENPAIF, en su consultorio', { tamanos: '(max-width: 1024px) 80vw, 420px' }) }}
+                <figcaption>
+                    <strong>Dra. Claudia Yolima Díaz</strong>
+                    <span>Psicóloga, Chía</span>
+                </figcaption>
+            </figure>
+        </div>
+        <div class="historia__pasos">
+            <div class="historia__paso" data-aparece>
+                {{ m.titulo('Nuestro Equipo de Psicología Profesional', 'h2', 'titulo-ekit--verde') }}
+                <p class="historia__grande">Nuestro equipo está formado por psicólogos altamente capacitados, con estudios en Terapias de Tercera Generación de la Universidad de Valencia, España, y especialización en inteligencia emocional en la universidad de Carolina del Norte en Estados Unidos.</p>
             </div>
-            <ul class="sellos">
-                <li><strong>Terapias de Tercera Generación</strong><span>Universidad de Valencia, España</span></li>
-                <li><strong>Inteligencia emocional</strong><span>Universidad de Carolina del Norte, Estados Unidos</span></li>
-                <li><strong>Enfoque cognitivo conductual</strong><span>Mindfulness, aceptación y compromiso</span></li>
-            </ul>
+
+            {# Línea de formación: se va llenando al bajar (sitio.js pone --avance) #}
+            <ol class="linea" data-linea>
+                <li data-aparece>
+                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('estrella') }}</span>
+                    <h3>Terapias de Tercera Generación</h3>
+                    <p>Universidad de Valencia, España</p>
+                </li>
+                <li data-aparece>
+                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('sonrisa') }}</span>
+                    <h3>Inteligencia emocional</h3>
+                    <p>Universidad de Carolina del Norte, Estados Unidos</p>
+                </li>
+                <li data-aparece>
+                    <span class="linea__punto" aria-hidden="true">{{ m.iconoTaller('hoja') }}</span>
+                    <h3>Enfoque cognitivo conductual</h3>
+                    <p>Mindfulness, aceptación y compromiso</p>
+                </li>
+            </ol>
+
+            <div class="historia__paso historia__paso--cita" data-aparece>
+                <p>Con un enfoque de terapia cognitiva conductual y técnicas cómo mindfulness, aceptación y compromiso, adaptamos cada sesión a las necesidades individuales para ayudarte a aceptar y adaptarte, creando un impacto positivo en tu calidad de vida.</p>
+            </div>
         </div>
     </div>
 </section>
 
-{# ---------- Nuestro espacio ---------- #}
+{# ---------- Nuestro espacio: las fotos entran una tras otra ---------- #}
 <section class="bloque bloque--niebla">
     <div class="bloque__caja">
-        {{ m.titulo('Nuestro espacio en Chía', 'h2', 'titulo-ekit--verde') }}
-        <ul class="espacio-fotos">
-            <li>
+        <div data-aparece>
+            {{ m.titulo('Nuestro espacio en Chía', 'h2', 'titulo-ekit--verde') }}
+        </div>
+        <ul class="espacio-fotos espacio-fotos--escalera">
+            <li data-aparece>
                 {{ foto('consultorio-ventanal', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
                 <p>Consultorio</p>
             </li>
-            <li>
+            <li data-aparece>
                 {{ foto('terraza-panoramica', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
                 <p>Terraza</p>
             </li>
-            <li>
+            <li data-aparece>
                 {{ foto('fachada-edificio', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
                 <p>Edificio Offices Center Chía Elite</p>
             </li>
         </ul>
+    </div>
+</section>
+
+{# ---------- Cierre ---------- #}
+<section class="cierre cierre--niebla">
+    <div class="cierre__caja" data-aparece>
+        <h2 class="cierre__frase">Nuestro compromiso con el bienestar emocional</h2>
+        {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
     </div>
 </section>
 

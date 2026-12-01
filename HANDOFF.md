@@ -1155,3 +1155,10 @@ Míralo en el celular: <dirección de la vista previa>
 - Empoderamiento: portada y terraza con Claudia de blusa verde (`claudia-empoderamiento`, `claudia-terraza`).
 - Para preguntarle a la tía: "Complicidad emocional" e "Interacciones exitosas" tienen el mismo texto; los videos `taller-auto-estima` y `taller-inteligencia` están en "Interacciones exitosas" y "Parejas comunicativas" (así venían).
 - Talleres con color: cada ícono tiene su tono (`.taller-t--<icono>` define `--tono` en `19-talleres.css`); medallón relleno, brillo en la esquina, franja superior y botón de video del mismo tono.
+
+## 1 dic 2026: Sobre Nosotros como historia con scroll
+
+- Retrato nuevo de la doctora (`dra-claudia-consultorio`, de su Instagram, blusa verde). Queda fijo (sticky) a la izquierda mientras el texto avanza.
+- `20-historia.css`: `.historia`, `.linea` (línea de formación que se llena con `--avance`) y `[data-aparece]` (bloques que entran al llegar a la pantalla). El script está al final de `sitio.js`; solo oculta los bloques si cargó (`html.con-movimiento`).
+- `[data-aparece]` se puede poner en cualquier bloque de cualquier página.
+- "Re.descubre tu valor" ahora es "Redescubre tu valor".

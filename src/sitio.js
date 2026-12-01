@@ -274,3 +274,36 @@
     });
     arrancar();
 })();
+
+// Bloques que entran al llegar a la pantalla ([data-aparece]) y línea que se llena con el scroll ([data-linea]).
+(function () {
+    var bloques = document.querySelectorAll('[data-aparece]');
+    var lineas = document.querySelectorAll('[data-linea]');
+    if (!bloques.length && !lineas.length) return;
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('con-movimiento');
+
+    var ojo = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); }
+        });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+    bloques.forEach(function (b) { ojo.observe(b); });
+
+    if (!lineas.length) return;
+    var pendiente = false;
+    function medir() {
+        pendiente = false;
+        var alto = window.innerHeight;
+        lineas.forEach(function (l) {
+            var r = l.getBoundingClientRect();
+            var avance = (alto * 0.7 - r.top) / r.height;
+            l.style.setProperty('--avance', Math.max(0, Math.min(1, avance)).toFixed(3));
+        });
+    }
+    window.addEventListener('scroll', function () {
+        if (!pendiente) { pendiente = true; requestAnimationFrame(medir); }
+    }, { passive: true });
+    window.addEventListener('resize', medir);
+    medir();
+})();
