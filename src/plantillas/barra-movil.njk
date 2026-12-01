@@ -1,0 +1,51 @@
+{% import "macros.njk" as mm %}
+{# ---------- Celular: barra de abajo, como en una app (solo se ve hasta 767 px) ----------
+   Inicio, Servicios (abre una hoja desde abajo), Agendar, WhatsApp y Más (abre el menú completo).
+   El comportamiento está al final de sitio.js. #}
+{% set servicios = [] %}
+{% for item in sitio.menu %}{% if item.hijos %}{% set servicios = item.hijos %}{% endif %}{% endfor %}
+{% set iconosServicio = ['sonrisa', 'corazon', 'hoja', 'mensajes', 'estrella', 'dialogo'] %}
+{% set enServicio = false %}
+{% for h in servicios %}{% if h.url == ruta %}{% set enServicio = true %}{% endif %}{% endfor %}
+
+<nav class="barra-movil" aria-label="Accesos rápidos">
+    <a class="barra-movil__item{% if ruta == '/' %} actual{% endif %}" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.500 12 4l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1Z"/></svg>
+        <span>Inicio</span>
+    </a>
+    <button type="button" class="barra-movil__item{% if enServicio %} actual{% endif %}" data-abrir-hoja="hoja-servicios" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>
+        <span>Servicios</span>
+    </button>
+    <a class="barra-movil__item barra-movil__item--principal" href="{{ sitio.enlaces.agenda }}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M8 3.500v4M16 3.500v4M4 10.500h16"/></svg>
+        <span>Agendar</span>
+    </a>
+    <a class="barra-movil__item barra-movil__item--wa" href="{{ whatsapp('Hola, vengo de la página web de CENPAIF y quiero una asesoría.') }}" target="_blank" rel="noopener">
+        {{ icono('whatsapp') }}
+        <span>WhatsApp</span>
+    </a>
+    <button type="button" class="barra-movil__item" data-abrir-menu>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.500h14M5 12h14M5 16.500h14"/></svg>
+        <span>Más</span>
+    </button>
+</nav>
+
+<div class="hoja" id="hoja-servicios" hidden>
+    <div class="hoja__fondo" data-cerrar-hoja></div>
+    <div class="hoja__panel" role="dialog" aria-modal="true" aria-labelledby="hoja-servicios-titulo">
+        <button type="button" class="hoja__asa" data-cerrar-hoja aria-label="Cerrar"></button>
+        <h2 class="hoja__titulo" id="hoja-servicios-titulo">Servicios</h2>
+        <ul class="hoja__lista">
+            {% for h in servicios %}
+            <li>
+                <a href="{{ h.url }}"{% if h.url == ruta %} aria-current="page"{% endif %}>
+                    <span class="hoja__icono taller-t--{{ iconosServicio[loop.index0] }}">{{ mm.iconoTaller(iconosServicio[loop.index0]) }}</span>
+                    <span class="hoja__nombre">{{ h.texto }}</span>
+                    <svg class="hoja__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

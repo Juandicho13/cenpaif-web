@@ -5,6 +5,14 @@
             <h2 class="contacto__titulo" id="contacto-titulo">Centro Psicológico CENPAIF</h2>
             <p class="contacto__nombre">Dra. Claudia Díaz</p>
 
+            {# Celular: accesos grandes para tocar con el dedo #}
+            <ul class="contacto__acciones">
+                <li><a href="{{ sitio.telefonoEnlace }}">{{ icono('telefono') }}Llamar</a></li>
+                <li><a href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener">{{ icono('whatsapp') }}WhatsApp</a></li>
+                <li><a href="{{ sitio.enlaces.comoLlegar }}" target="_blank" rel="noopener">{{ icono('casa') }}Cómo llegar</a></li>
+                <li><a href="mailto:{{ sitio.correo }}">{{ icono('correo') }}Correo</a></li>
+            </ul>
+
             <ul class="contacto__datos">
                 <li>
                     <span class="contacto__icono">{{ icono('casa') }}</span>

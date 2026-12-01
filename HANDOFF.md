@@ -1165,3 +1165,13 @@ Míralo en el celular: <dirección de la vista previa>
 - Línea de formación con objetos ilustrados (`objeto-diploma`, `objeto-corazon-cerebro`, `objeto-piedras`) dentro de cada tarjeta; entran girando y se asientan.
 - Sobre Nosotros: la historia ahora avanza de izquierda a derecha (`21-recorrido.css` y `[data-recorrido]` en `sitio.js`). En computador la sección queda fija y la fila se mueve con el scroll, suavizada cuadro a cuadro y solo con `transform`; en celular y tableta se desliza con el dedo. La línea vertical (`.linea`) quedó sin uso.
 - "Nuestro espacio" de Sobre Nosotros: mosaico fijo (`.mosaico` en `21-recorrido.css`), sin animación de entrada ni escalera.
+
+## 1 dic 2026: diseño propio para celular
+
+- `22-movil.css` (hasta 767 px) y `src/plantillas/barra-movil.njk`:
+  - Barra de abajo fija: Inicio, Servicios, Agendar, WhatsApp y Más. Reemplaza al botón flotante de WhatsApp y a las tres rayas.
+  - "Servicios" abre una hoja que sube desde abajo (`.hoja`); "Más" abre el menú completo.
+  - Encabezado: logo y botón "Llamar".
+  - Filas que se deslizan de lado con imán y puntitos: servicios, reseñas, por qué elegir, tarjetas, talleres, planes, fotos del espacio y pasos. Para sumar otra fila hay que agregarla en la lista de selectores del CSS y en la de `sitio.js`.
+  - Contacto: cuatro botones grandes (Llamar, WhatsApp, Cómo llegar, Correo).
+- Entre 768 y 1024 px sigue el menú de tres rayas.

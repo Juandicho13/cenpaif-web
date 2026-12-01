@@ -1,0 +1,394 @@
+/* ---------- Diseño para celular (hasta 767 px) ----------
+   No es la versión de computador encogida: en celular hay una barra de accesos abajo, una hoja
+   de servicios que sube desde abajo, las tarjetas se deslizan de lado y los contactos son
+   botones grandes. Todo lo de este archivo va al final para ganarle a lo anterior. */
+
+.barra-movil,
+.hoja,
+.isla__llamar,
+.contacto__acciones {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    /* ----- Encabezado: logo y botón de llamar; el menú está en la barra de abajo ----- */
+    .isla .menu__abrir {
+        display: none;
+    }
+
+    .isla__llamar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        margin-left: auto;
+        padding: 0 16px 0 13px;
+        border-radius: 999px;
+        background-color: var(--lavanda-niebla);
+        color: var(--indigo);
+        font-size: 14.5px;
+        font-weight: 700;
+    }
+
+    .isla__llamar svg {
+        width: 17px;
+        height: 17px;
+        fill: currentColor;
+    }
+
+    .isla .menu {
+        flex: none;
+    }
+
+    /* ----- Barra de abajo ----- */
+    body {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .whatsapp-flotante {
+        display: none;
+    }
+
+    .barra-movil {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        z-index: 9000;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        padding: 7px 6px;
+        border: 1px solid rgba(43, 40, 112, 0.08);
+        border-radius: 26px;
+        background-color: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 14px 36px rgba(29, 27, 69, 0.2);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
+
+    .barra-movil__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 52px;
+        padding: 6px 2px;
+        border: 0;
+        border-radius: 18px;
+        background: none;
+        color: #6b6a86;
+        font: 600 11px/1 var(--letra-texto);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .barra-movil__item svg {
+        width: 23px;
+        height: 23px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .barra-movil__item.actual {
+        color: var(--indigo);
+        background-color: var(--lavanda-niebla);
+    }
+
+    .barra-movil__item:active {
+        transform: scale(0.94);
+    }
+
+    .barra-movil__item--wa {
+        color: #128c4b;
+    }
+
+    .barra-movil__item--wa svg {
+        fill: currentColor;
+        stroke: none;
+    }
+
+    .barra-movil__item--principal {
+        margin: -22px 4px 0;
+        padding: 10px 2px 8px;
+        border-radius: 20px;
+        background: linear-gradient(160deg, var(--lavanda-fuerte), var(--indigo));
+        box-shadow: 0 10px 22px rgba(43, 40, 112, 0.35);
+        color: #fff;
+    }
+
+    /* ----- Hoja de servicios ----- */
+    .hoja:not([hidden]) {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        display: block;
+    }
+
+    .hoja__fondo {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(29, 27, 69, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .hoja__panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-height: 86vh;
+        padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+        overflow-y: auto;
+        border-radius: 28px 28px 0 0;
+        background-color: #fff;
+        transform: translateY(102%);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hoja.abierta .hoja__fondo {
+        opacity: 1;
+    }
+
+    .hoja.abierta .hoja__panel {
+        transform: none;
+    }
+
+    .hoja__asa {
+        display: block;
+        width: 100%;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .hoja__asa::before {
+        content: "";
+        display: block;
+        width: 44px;
+        height: 5px;
+        margin: 0 auto;
+        border-radius: 5px;
+        background-color: var(--lavanda-bruma);
+    }
+
+    .hoja__titulo {
+        margin: 2px 6px 12px;
+        color: var(--indigo);
+        font-family: var(--letra-titulo);
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .hoja__lista {
+        display: grid;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hoja__lista a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 62px;
+        padding: 8px 10px;
+        border-radius: 18px;
+        color: var(--tinta);
+        font-size: 16.5px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .hoja__lista a:active,
+    .hoja__lista a[aria-current="page"] {
+        background-color: var(--lavanda-niebla);
+    }
+
+    .hoja__icono {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--tono, var(--lavanda-fuerte));
+        color: #fff;
+    }
+
+    .hoja__icono svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hoja__nombre {
+        flex: 1;
+    }
+
+    .hoja__flecha {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: #a3a2bd;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* ----- Filas que se deslizan de lado, con la siguiente tarjeta asomada ----- */
+    .servicios__lista,
+    .resenas__lista,
+    .por-que__lista,
+    .tarjetas,
+    .tarjetas--cuatro,
+    .talleres,
+    .planes,
+    .fotos-espacio,
+    .pasos--tres {
+        display: flex;
+        grid-template-columns: none;
+        gap: 14px;
+        margin-inline: -16px;
+        padding: 6px 16px 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .servicios__lista::-webkit-scrollbar,
+    .resenas__lista::-webkit-scrollbar,
+    .por-que__lista::-webkit-scrollbar,
+    .tarjetas::-webkit-scrollbar,
+    .talleres::-webkit-scrollbar,
+    .planes::-webkit-scrollbar,
+    .fotos-espacio::-webkit-scrollbar,
+    .pasos--tres::-webkit-scrollbar {
+        display: none;
+    }
+
+    .servicios__lista>li,
+    .resenas__lista>li,
+    .por-que__lista>li,
+    .tarjetas>li,
+    .talleres>li,
+    .planes>li,
+    .fotos-espacio>li,
+    .pasos--tres>li {
+        flex: none;
+        width: 80vw;
+        max-width: 330px;
+        scroll-snap-align: start;
+    }
+
+    .por-que__lista>li,
+    .tarjetas>li {
+        width: 72vw;
+    }
+
+    .taller-t:hover,
+    .servicio:hover {
+        transform: none;
+    }
+
+    /* Pista de que hay más: puntitos debajo de las filas (los pone sitio.js) */
+    .puntos {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 2px;
+    }
+
+    .puntos span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--lavanda-bruma);
+        transition: width 0.3s, background-color 0.3s;
+    }
+
+    .puntos span.activo {
+        width: 18px;
+        border-radius: 6px;
+        background-color: var(--lavanda-fuerte);
+    }
+
+    /* ----- Aire y tamaños pensados para el pulgar ----- */
+    .bloque {
+        padding: 46px 16px;
+    }
+
+    .cierre {
+        padding: 0 16px 46px;
+    }
+
+    .boton,
+    .boton-claro,
+    .boton-borde,
+    .formulario__enviar {
+        min-height: 50px;
+    }
+
+    .inicio-portada__botones a {
+        justify-content: center;
+    }
+
+    /* ----- Contacto: accesos grandes ----- */
+    .contacto__acciones {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 22px 0 26px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .contacto__acciones a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 0 16px;
+        border-radius: 18px;
+        background-color: var(--lavanda-niebla);
+        color: var(--indigo);
+        font-size: 15.5px;
+        font-weight: 700;
+    }
+
+    .contacto__acciones a:active {
+        background-color: var(--lavanda-bruma);
+    }
+
+    .contacto__acciones svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+    }
+
+    .contacto__acciones li:nth-child(2) a {
+        background-color: #e4f6ec;
+        color: #0f7a40;
+    }
+
+    /* El pie no queda tapado por la barra */
+    .pie .derechos {
+        padding-bottom: 28px;
+    }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+    .hoja__fondo,
+    .hoja__panel,
+    .puntos span {
+        transition: none;
+    }
+}

@@ -357,3 +357,57 @@
     window.addEventListener('load', preparar);
     preparar();
 })();
+
+// ---------- Celular: barra de abajo, hoja de servicios y puntitos de las filas deslizables ----------
+(function () {
+    // "Más" abre el menú completo (el mismo del botón de las tres rayas)
+    var mas = document.querySelector('[data-abrir-menu]');
+    var rayas = document.querySelector('.menu__abrir');
+    if (mas && rayas) mas.addEventListener('click', function () { rayas.click(); });
+
+    // Hoja que sube desde abajo
+    function cerrarHoja(hoja) {
+        hoja.classList.remove('abierta');
+        document.documentElement.style.overflow = '';
+        setTimeout(function () { hoja.hidden = true; }, 380);
+    }
+    document.querySelectorAll('[data-abrir-hoja]').forEach(function (boton) {
+        var hoja = document.getElementById(boton.getAttribute('data-abrir-hoja'));
+        if (!hoja) return;
+        boton.addEventListener('click', function () {
+            hoja.hidden = false;
+            document.documentElement.style.overflow = 'hidden';
+            requestAnimationFrame(function () { requestAnimationFrame(function () { hoja.classList.add('abierta'); }); });
+        });
+        hoja.querySelectorAll('[data-cerrar-hoja]').forEach(function (c) {
+            c.addEventListener('click', function () { cerrarHoja(hoja); });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !hoja.hidden) cerrarHoja(hoja);
+        });
+    });
+
+    // Puntitos: uno por tarjeta, y se marca la que está a la vista
+    var celular = window.matchMedia('(max-width: 767px)');
+    if (!celular.matches) return;
+    var filas = document.querySelectorAll('.servicios__lista, .resenas__lista, .por-que__lista, .tarjetas, .talleres, .planes, .fotos-espacio, .pasos--tres');
+    filas.forEach(function (fila) {
+        var hijos = fila.children;
+        if (hijos.length < 2) return;
+        var puntos = document.createElement('div');
+        puntos.className = 'puntos';
+        puntos.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < hijos.length; i++) puntos.appendChild(document.createElement('span'));
+        fila.insertAdjacentElement('afterend', puntos);
+        var espera = null;
+        function marcar() {
+            espera = null;
+            var paso = hijos[1].offsetLeft - hijos[0].offsetLeft;
+            var cual = Math.round(fila.scrollLeft / paso);
+            if (fila.scrollLeft + fila.clientWidth >= fila.scrollWidth - 4) cual = hijos.length - 1;
+            for (var k = 0; k < puntos.children.length; k++) puntos.children[k].classList.toggle('activo', k === cual);
+        }
+        fila.addEventListener('scroll', function () { if (!espera) espera = requestAnimationFrame(marcar); }, { passive: true });
+        marcar();
+    });
+})();
