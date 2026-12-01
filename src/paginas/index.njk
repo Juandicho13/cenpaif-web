@@ -25,12 +25,24 @@
                 <a class="boton-borde" href="{{ whatsapp('Hola, vengo de la página web de CENPAIF y quiero información.') }}" target="_blank" rel="noopener">{{ icono('whatsapp') }}Escríbenos por WhatsApp</a>
             </div>
         </div>
-        <figure class="inicio-portada__foto">
-            {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz en CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
+        {# La ilustración y la foto real se turnan solas; los botones dejan elegir (sitio.js) #}
+        <figure class="inicio-portada__foto" data-cambio>
+            <div class="cambio">
+                <div class="cambio__capa cambio__capa--activa" data-capa="animada">
+                    {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz, en ilustración', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
+                </div>
+                <div class="cambio__capa" data-capa="real">
+                    {{ foto('dra-claudia-terraza-2', 'Dra. Claudia Yolima Díaz en CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px' }) }}
+                </div>
+            </div>
             <figcaption>
                 <strong>Dra. Claudia Yolima Díaz</strong>
                 <span>Psicóloga, Chía</span>
             </figcaption>
+            <div class="cambio__botones" role="group" aria-label="Cómo ver a la Dra. Claudia">
+                <button type="button" data-ver="animada" aria-pressed="true">Animada</button>
+                <button type="button" data-ver="real" aria-pressed="false">Real</button>
+            </div>
         </figure>
     </div>
 </section>

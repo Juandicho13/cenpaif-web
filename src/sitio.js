@@ -241,3 +241,36 @@
         visor.addEventListener('close', pararPase);
     }
 })();
+
+// Portada del inicio: la ilustración y la foto real de la doctora se turnan cada 6 segundos.
+// Si la persona elige una con los botones, el turno automático se detiene.
+(function () {
+    var caja = document.querySelector('[data-cambio]');
+    if (!caja) return;
+    var capas = caja.querySelectorAll('.cambio__capa');
+    var botones = caja.querySelectorAll('[data-ver]');
+    var turno = null;
+
+    function ver(cual) {
+        capas.forEach(function (c) { c.classList.toggle('cambio__capa--activa', c.dataset.capa === cual); });
+        botones.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ver === cual ? 'true' : 'false'); });
+    }
+    function siguiente() {
+        var activa = caja.querySelector('.cambio__capa--activa');
+        ver(activa && activa.dataset.capa === 'animada' ? 'real' : 'animada');
+    }
+    function parar() { clearInterval(turno); turno = null; }
+    function arrancar() {
+        if (turno || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        turno = setInterval(siguiente, 6000);
+    }
+
+    var elegido = false;
+    botones.forEach(function (b) {
+        b.addEventListener('click', function () { elegido = true; parar(); ver(b.dataset.ver); });
+    });
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) parar(); else if (!elegido) arrancar();
+    });
+    arrancar();
+})();

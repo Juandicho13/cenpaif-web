@@ -1144,3 +1144,4 @@ Míralo en el celular: <dirección de la vista previa>
 - Pendiente: pasar al mismo sistema Talleres empresariales y Talleres de inteligencia emocional.
 - Lectura (`17-lectura.css`): títulos de menos de 28 px en Manrope gruesa (Bodoni Moda cansa en pequeño porque no trae eje óptico), Bodoni con peso 600, texto corrido 17 a 18 px, peso 450 y gris más oscuro.
 - Ilustraciones nuevas (30 nov, noche) en los bloques de foto + texto: inicio (`claudia-oficina`), Psicólogos (`oficina-ilustrada`, `claudia-virtual`), Pareja (`claudia-pareja-sesion`), Empoderamiento (`claudia-terraza`), Vocacional (`claudia-vocacional-sesion`). Las fotos reales quedan solo en Alquiler y Sobre Nosotros.
+- Portada del inicio: la ilustración y la foto real (`dra-claudia-terraza-2`) se turnan cada 6 s con un fundido; botones "Animada" y "Real" para elegir (`18-cambio-portada.css` y el final de `sitio.js`). Con movimiento reducido no hay turno automático.
