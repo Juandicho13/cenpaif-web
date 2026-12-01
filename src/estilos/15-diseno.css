@@ -521,7 +521,7 @@ body {
 }
 
 .servicio__foto {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
 }
 
@@ -636,7 +636,7 @@ body {
 
     .servicios__lista>li:last-child .servicio__foto {
         width: auto;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 16 / 9;
     }
 }
 
@@ -1336,4 +1336,10 @@ body {
     .caja-servicio--orilla:has(.caja-servicio__fondo) .e-columna:has(.vidrio) {
         width: clamp(280px, 26vw, 380px);
     }
+}
+
+/* Tarjetas de servicios: las ilustraciones son 16:9 y se ven completas, sin cortar a nadie.
+   Cuando la última tarjeta va acostada, la imagen se centra en las personas. */
+.servicios__lista>li:last-child .servicio__foto img {
+    object-position: 78% center;
 }
