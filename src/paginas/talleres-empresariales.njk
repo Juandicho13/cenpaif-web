@@ -2,7 +2,7 @@
 {
     "titulo": "Talleres Empresariales - CENPAIF",
     "descripcion": "CENPAIF, centro de psicólogos en Chía. Servicios de psicología individual, familiar y de pareja, con enfoque en inteligencia emocional.",
-    "imagen": "taller-empresarial-1"
+    "imagen": "claudia-talleres-empresariales"
 }
 ---
 {% extends "base.njk" %}
@@ -42,94 +42,66 @@
     </div>
 </section>
 
-{# ---------- Contenido ---------- #}
-<section class="e-seccion bloque-gris">
-    <div class="e-contenedor e-contenedor--ancho">
-        <div class="e-columna">
-            <div class="e-envoltura">
-                <div class="fila-vacia ancla"></div>
-                <section class="e-seccion">
-                    <div class="e-contenedor">
-                        <div class="e-columna e-centrar">
-                            <div class="e-envoltura">
-                                <h2 class="titulo-e titulo-e--manrope titulo-e--negro">Beneficios para tu empresa:</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li>Mayor productividad.</li>
-                                        <li>Mejor clima laboral.</li>
-                                        <li>Reducción del estrés.</li>
-                                        <li>Fortalecimiento de la marca empleadora.</li>
-                                        <li>Mayor innovación.</li>
-                                    </ul>
-                                </div>
-                                <h2 class="titulo-e titulo-e--manrope titulo-e--negro">¿Cómo lo hacemos?</h2>
-                                <div class="cita">
-                                    <ul>
-                                        <li><strong>Talleres a medida:</strong> Adaptados a tus necesidades.</li>
-                                        <li><strong>Formatos flexibles:</strong> Presenciales y virtuales.</li>
-                                        <li>Experiencia y profesionalismo.</li>
-                                    </ul>
-                                </div>
-                                {{ m.titulo('Capacitaciones Virtuales Empodérate', 'h2', 'titulo-ekit--400 titulo-ekit--movil-centro titulo-grande--sube') }}
-                                {{ m.boton('Inscríbete a las capacitaciones virtuales', 'https://forms.gle/37HQDjKcSDg2A52X6') }}
-                                <div class="texto-gilroy texto-gilroy--normal texto-gilroy--28">¡Mereces crear la vida que quieres!</div>
-                                <div class="cita">
-                                    <ol>
-                                        <li>Identifica el taller o grupo de talleres que quieres tomar.<br>*Todos los talleres son hora Colombia.</li>
-                                        <li>Comunícate con nosotros y te orientamos.</li>
-                                    </ol>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="e-seccion fila-talleres">
-                    <div class="e-contenedor e-contenedor--ancho">
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-1', 'Inteligencia emocional', 'Desarrolla una mayor conciencia de las propias emociones y las de los demás. Fomenta un sentido de conexión y apoyo entre los miembros de tu familia o compañeros de trabajo. ') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-2', 'Comunicación proactiva', 'Desarrolla habilidades de comunicación asertiva. Mejora la interpretación y el uso del paralenguaje y el lenguaje corporal. Fomenta tu autoconfianza. Aprende a manejar situaciones difíciles con asertividad.') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-3', 'Neuro Éxito Liderazgo y Empoderamiento ', 'Comprende los fundamentos del Neuroliderazgo. Desarrollar habilidades de liderazgo basadas en la neurociencia. Aplicar técnicas de empoderamiento personal y organizacional. Fomenta un ambiente de trabajo positivo y colaborativo. Mejorar la toma de decisiones y la resolución de problemas.') }}
-                        </div></div>
-                    </div>
-                </section>
-                <section class="e-seccion fila-talleres">
-                    <div class="e-contenedor e-contenedor--ancho">
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-4', 'Resolución de Conflictos ', 'Comprende las causas y dinámicas de los conflictos. Aprende técnicas de escucha activa y lidera un ambiente de trabajo colaborativo y armonioso.') }}
-                            {{ m.video('taller-conflicto.mp4', 'solo-celular-taller') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-5', 'Gestión del estrés', 'Aprende a identificar las fuentes de estrés, desarrollar estrategias de afrontamiento y mejorar tu bienestar general.') }}
-                            {{ m.video('taller-estres.mp4', 'solo-celular-taller') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.taller('taller-empresarial-6', 'Optimiza tu tiempo ', 'Gestiona tu tiempo no solo desde estrategias, sino desde sentirlo como un recurso valioso donde la clave es disfrutarlo.', 'taller--angosto ancho-propio') }}
-                            {{ m.video('taller-manejo-de-tiempo.mp4', 'solo-celular-taller') }}
-                        </div></div>
-                    </div>
-                </section>
-                <section class="e-seccion fila-talleres oculto-movil">
-                    <div class="e-contenedor e-contenedor--ancho">
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.video('taller-conflicto.mp4') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.video('taller-estres.mp4') }}
-                        </div></div>
-                        <div class="e-columna"><div class="e-envoltura">
-                            {{ m.video('taller-manejo-de-tiempo.mp4') }}
-                        </div></div>
-                    </div>
-                </section>
-            </div>
+{# ---------- Beneficios y cómo lo hacemos ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja paneles">
+        <div class="panel">
+            <h2>Beneficios para tu empresa:</h2>
+            <ul class="checks">
+                <li>Mayor productividad.</li>
+                <li>Mejor clima laboral.</li>
+                <li>Reducción del estrés.</li>
+                <li>Fortalecimiento de la marca empleadora.</li>
+                <li>Mayor innovación.</li>
+            </ul>
+        </div>
+        <div class="panel">
+            <h2>¿Cómo lo hacemos?</h2>
+            <ul class="checks">
+                <li><strong>Talleres a medida:</strong> Adaptados a tus necesidades.</li>
+                <li><strong>Formatos flexibles:</strong> Presenciales y virtuales.</li>
+                <li>Experiencia y profesionalismo.</li>
+            </ul>
         </div>
     </div>
 </section>
-<div class="espacio-final"></div>
+
+{# ---------- Capacitaciones virtuales: cómo inscribirse (pasos en orden) ---------- #}
+<section class="bloque bloque--niebla">
+    <div class="bloque__caja">
+        {{ m.titulo('Capacitaciones Virtuales Empodérate', 'h2', 'titulo-ekit--verde') }}
+        <p class="quienes__sub tarjetas__sub">¡Mereces crear la vida que quieres!</p>
+        <ol class="pasos pasos--texto">
+            <li><p>Identifica el taller o grupo de talleres que quieres tomar.<br>*Todos los talleres son hora Colombia.</p></li>
+            <li><p>Comunícate con nosotros y te orientamos.</p></li>
+        </ol>
+        <div class="paneles__boton">
+            {{ m.boton('Inscríbete a las capacitaciones virtuales', 'https://forms.gle/37HQDjKcSDg2A52X6') }}
+        </div>
+    </div>
+</section>
+
+{# ---------- Los talleres ---------- #}
+<section class="bloque bloque--blanco" aria-label="Talleres empresariales">
+    <div class="bloque__caja">
+        <ul class="talleres">
+            {{ m.tallerTarjeta('sonrisa', 'Inteligencia emocional', 'Desarrolla una mayor conciencia de las propias emociones y las de los demás. Fomenta un sentido de conexión y apoyo entre los miembros de tu familia o compañeros de trabajo.') }}
+            {{ m.tallerTarjeta('dialogo', 'Comunicación proactiva', 'Desarrolla habilidades de comunicación asertiva. Mejora la interpretación y el uso del paralenguaje y el lenguaje corporal. Fomenta tu autoconfianza. Aprende a manejar situaciones difíciles con asertividad.') }}
+            {{ m.tallerTarjeta('estrella', 'Neuro Éxito Liderazgo y Empoderamiento', 'Comprende los fundamentos del Neuroliderazgo. Desarrollar habilidades de liderazgo basadas en la neurociencia. Aplicar técnicas de empoderamiento personal y organizacional. Fomenta un ambiente de trabajo positivo y colaborativo. Mejorar la toma de decisiones y la resolución de problemas.') }}
+            {{ m.tallerTarjeta('mensajes', 'Resolución de Conflictos', 'Comprende las causas y dinámicas de los conflictos. Aprende técnicas de escucha activa y lidera un ambiente de trabajo colaborativo y armonioso.', 'taller-conflicto.mp4') }}
+            {{ m.tallerTarjeta('hoja', 'Gestión del estrés', 'Aprende a identificar las fuentes de estrés, desarrollar estrategias de afrontamiento y mejorar tu bienestar general.', 'taller-estres.mp4') }}
+            {{ m.tallerTarjeta('reloj', 'Optimiza tu tiempo', 'Gestiona tu tiempo no solo desde estrategias, sino desde sentirlo como un recurso valioso donde la clave es disfrutarlo.', 'taller-manejo-de-tiempo.mp4') }}
+        </ul>
+    </div>
+</section>
+
+{# ---------- Cierre ---------- #}
+<section class="cierre">
+    <div class="cierre__caja">
+        <h2 class="cierre__frase">¿Quieres un equipo más motivado y productivo?</h2>
+        {{ m.boton('Cotiza talleres para tu empresa', whatsapp('Hola, quiero información sobre los talleres para mi empresa.')) }}
+    </div>
+</section>
 
 {{ m.ventanaVideo() }}
 

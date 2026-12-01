@@ -1146,3 +1146,11 @@ Míralo en el celular: <dirección de la vista previa>
 - Ilustraciones nuevas (30 nov, noche) en los bloques de foto + texto: inicio (`claudia-oficina`), Psicólogos (`oficina-ilustrada`, `claudia-virtual`), Pareja (`claudia-pareja-sesion`), Empoderamiento (`claudia-terraza`), Vocacional (`claudia-vocacional-sesion`). Las fotos reales quedan solo en Alquiler y Sobre Nosotros.
 - Portada del inicio: la ilustración y la foto real (`dra-claudia-portada`, recorte de `dra-claudia-terraza`) se turnan cada 6 s con un fundido; botones "Animada" y "Real" para elegir (`18-cambio-portada.css` y el final de `sitio.js`). Con movimiento reducido no hay turno automático.
 - La portada empieza siempre en la foto real. El botón "Animada" brilla (chispa dorada y franja de luz) mientras se ve la real, y al entrar la ilustración un destello cruza el arco una vez.
+
+## 30 nov 2026 (noche): talleres rehechos
+
+- Talleres empresariales y Talleres de inteligencia emocional usan el mismo sistema de los otros servicios: paneles con vistos buenos, tarjetas, pasos y franja de cierre.
+- Las insignias (imágenes con el texto pegado) se reemplazaron por tarjetas con medallón: macros `tallerTarjeta` e `iconoTaller` en `macros.njk`, estilos en `19-talleres.css`. Íconos: sonrisa, dialogo, mensajes, estrella, hoja, reloj, corazon, familia.
+- El botón "Ver video" va dentro de la tarjeta del taller (cuarto parámetro de `tallerTarjeta`). Los videos siguen en `public/videos/`.
+- Empoderamiento: portada y terraza con Claudia de blusa verde (`claudia-empoderamiento`, `claudia-terraza`).
+- Para preguntarle a la tía: "Complicidad emocional" e "Interacciones exitosas" tienen el mismo texto; los videos `taller-auto-estima` y `taller-inteligencia` están en "Interacciones exitosas" y "Parejas comunicativas" (así venían).

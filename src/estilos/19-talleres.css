@@ -1,0 +1,146 @@
+/* ---------- Talleres: cuadrícula de tarjetas con medallón ----------
+   El medallón es un círculo con un ícono de línea (macro iconoTaller). El título va en texto
+   real. Si el taller tiene video, el botón "Ver video" va dentro de su tarjeta. */
+.talleres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.taller-t {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 28px 28px;
+    border: 1px solid var(--lavanda-bruma);
+    border-radius: 28px;
+    background-color: var(--lavanda-niebla);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s;
+}
+
+.taller-t:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(43, 40, 112, 0.1);
+}
+
+.taller-t__medallon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: inset 0 0 0 1px var(--lavanda-bruma), 0 0 0 6px rgba(123, 123, 217, 0.14);
+    color: var(--lavanda-fuerte);
+}
+
+.taller-t__medallon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.taller-t h3 {
+    margin: 0 0 10px;
+    color: var(--indigo);
+    font-family: var(--letra-texto);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.taller-t p {
+    margin: 0;
+    color: var(--tinta);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.taller-t__video {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 10px 18px 10px 12px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--indigo);
+    color: #fff;
+    font: 700 15px/1 var(--letra-texto);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.taller-t p+.taller-t__video {
+    margin-top: 22px;
+}
+
+.taller-t__video:hover,
+.taller-t__video:focus-visible {
+    background-color: var(--lavanda-fuerte);
+    transform: translateY(-2px);
+}
+
+.taller-t__video svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Paneles con título h2 (Talleres empresariales) y paneles blancos sobre fondo lavanda */
+.panel h2 {
+    margin: 0 0 20px;
+    color: var(--indigo);
+    font-family: var(--letra-titulo);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.paneles--blancos {
+    margin-top: 34px;
+}
+
+.paneles--blancos .panel {
+    background-color: #fff;
+}
+
+/* Pasos que solo llevan texto */
+.pasos--texto p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .talleres {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .talleres {
+        grid-template-columns: 1fr;
+    }
+
+    .taller-t {
+        padding: 26px 22px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .taller-t,
+    .taller-t__video {
+        transition: none;
+    }
+}
+
+/* Ventana del video: esquinas redondas y video vertical sin pasarse de la pantalla */
+.video-ventana video {
+    max-height: 82vh;
+    border-radius: 20px;
+}

@@ -75,3 +75,30 @@
     <video controls playsinline preload="none"></video>
 </dialog>
 {% endmacro %}
+
+{# Ícono de línea para el medallón de un taller. nombre: sonrisa, dialogo, mensajes, estrella, hoja, reloj, corazon, familia #}
+{% macro iconoTaller(nombre) %}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if nombre == 'sonrisa' -%}<circle cx="12" cy="12" r="10"/><path d="M8 14s1.500 2 4 2 4-2 4-2M9 9h.010M15 9h.010"/>
+{%- elif nombre == 'dialogo' -%}<path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/>
+{%- elif nombre == 'mensajes' -%}<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>
+{%- elif nombre == 'estrella' -%}<path d="M12 2l3.090 6.260L22 9.270l-5 4.870 1.180 6.880L12 17.770l-6.180 3.250L7 14.140 2 9.270l6.910-1.010Z"/>
+{%- elif nombre == 'hoja' -%}<path d="M11 20A7 7 0 0 1 9.800 6.100C15.500 5 17 4.480 19 2c1 2 2 4.180 2 8 0 5.500-4.780 10-10 10Z"/><path d="M2 21c0-3 1.850-5.360 5.080-6C9.500 14.520 12 13 13 12"/>
+{%- elif nombre == 'reloj' -%}<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+{%- elif nombre == 'corazon' -%}<path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .500-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/>
+{%- else -%}<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/>
+{%- endif -%}
+</svg>
+{% endmacro %}
+
+{# Tarjeta de taller con medallón, título y texto. Si tiene video, lleva el botón "Ver video" adentro #}
+{% macro tallerTarjeta(icono_, titulo, texto, video_='') %}
+<li class="taller-t">
+    <span class="taller-t__medallon">{{ iconoTaller(icono_) }}</span>
+    <h3>{{ titulo }}</h3>
+    <p>{{ texto }}</p>
+    {% if video_ %}
+    <button type="button" class="taller-t__video" data-video="/videos/{{ video_ }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,0.18)"/><path d="M9.500 7.500v9l7.500-4.500Z"/></svg>Ver video</button>
+    {% endif %}
+</li>
+{% endmacro %}
