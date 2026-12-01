@@ -1142,3 +1142,4 @@ Míralo en el celular: <dirección de la vista previa>
 - Los textos son los mismos de antes, solo cambió la forma. Correcciones de ortografía: "decisiones)", "Preparación", "¿Por qué es importante?".
 - Fotos reales usadas: consultorio-vista, sala-de-espera, consultorio-ventanal, terraza-montanas, consultorio-escritorio.
 - Pendiente: pasar al mismo sistema Talleres empresariales y Talleres de inteligencia emocional.
+- Lectura (`17-lectura.css`): títulos de menos de 28 px en Manrope gruesa (Bodoni Moda cansa en pequeño porque no trae eje óptico), Bodoni con peso 600, texto corrido 17 a 18 px, peso 450 y gris más oscuro.
