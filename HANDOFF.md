@@ -1133,3 +1133,4 @@ Míralo en el celular: <dirección de la vista previa>
 - Se quitó "juveniles" de la portada y "Psicología Infantil y Juvenil" de Psicólogos en Chía, y "infantil y juvenil" de las descripciones para Google.
 - Símbolo de WhatsApp: ahora es la forma oficial (`src/iconos/whatsapp.svg`).
 - Pie: redes en círculos (WhatsApp, Instagram y Facebook) centradas, como en GestandoValor (`.pie__redes` en `14-pie.css`).
+- Se quitó la página de Pagos (menú, pie y página). Los enlaces de Wompi, PayPal y reseñas quedaron en `docs/ENLACES-CARTELES.md` para los carteles con QR y NFC. `/pagos/` redirige al inicio.
