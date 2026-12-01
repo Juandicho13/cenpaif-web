@@ -80,3 +80,73 @@
         transition: none;
     }
 }
+
+/* Destello: mientras se ve la foto real, el botón "Animada" brilla para invitar a tocarlo,
+   y cuando entra la ilustración una franja de luz cruza el arco una vez. */
+.cambio__botones button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.cambio__chispa {
+    width: 15px;
+    height: 15px;
+    fill: #ffe9a8;
+    transform-origin: center;
+}
+
+.cambio__botones button[aria-pressed="true"] .cambio__chispa {
+    fill: var(--lavanda-fuerte);
+}
+
+.cambio__botones button[data-ver="animada"][aria-pressed="false"] {
+    color: #fff;
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.1) 100%) no-repeat;
+    background-size: 250% 100%;
+    box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.5);
+    animation: destello-boton 2.8s ease-in-out infinite;
+}
+
+.cambio__botones button[data-ver="animada"][aria-pressed="false"] .cambio__chispa {
+    animation: chispa 2.8s ease-in-out infinite;
+}
+
+@keyframes destello-boton {
+    0% { background-position: 120% 0; box-shadow: 0 0 0 0 rgba(255, 233, 168, 0.45); }
+    55% { background-position: -30% 0; box-shadow: 0 0 0 9px rgba(255, 233, 168, 0); }
+    100% { background-position: -30% 0; box-shadow: 0 0 0 0 rgba(255, 233, 168, 0); }
+}
+
+@keyframes chispa {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    30% { transform: scale(1.35) rotate(20deg); }
+    60% { transform: scale(0.9) rotate(-8deg); }
+}
+
+.cambio__capa[data-capa="animada"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 65%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.cambio__capa--activa[data-capa="animada"]::after {
+    animation: destello-arco 1.3s 0.35s ease-out 1;
+}
+
+@keyframes destello-arco {
+    to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cambio__botones button[data-ver="animada"][aria-pressed="false"],
+    .cambio__botones button[data-ver="animada"][aria-pressed="false"] .cambio__chispa,
+    .cambio__capa--activa[data-capa="animada"]::after {
+        animation: none;
+    }
+}

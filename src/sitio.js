@@ -242,7 +242,7 @@
     }
 })();
 
-// Portada del inicio: la ilustración y la foto real de la doctora se turnan cada 6 segundos.
+// Portada del inicio: empieza siempre en la foto real y se turna con la ilustración cada 6 segundos.
 // Si la persona elige una con los botones, el turno automático se detiene.
 (function () {
     var caja = document.querySelector('[data-cambio]');
@@ -257,7 +257,7 @@
     }
     function siguiente() {
         var activa = caja.querySelector('.cambio__capa--activa');
-        ver(activa && activa.dataset.capa === 'animada' ? 'real' : 'animada');
+        ver(activa && activa.dataset.capa === 'real' ? 'animada' : 'real');
     }
     function parar() { clearInterval(turno); turno = null; }
     function arrancar() {

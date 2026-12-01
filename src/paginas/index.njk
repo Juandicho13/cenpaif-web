@@ -9,7 +9,7 @@
 {% import "macros.njk" as m %}
 
 {% block precarga %}
-    {{ precargarFoto('claudia-saludo', '(max-width: 767px) 80vw, 460px') }}
+    {{ precargarFoto('dra-claudia-portada', '(max-width: 767px) 80vw, 460px') }}
 {% endblock %}
 
 {% block contenido %}
@@ -28,11 +28,11 @@
         {# La ilustración y la foto real se turnan solas; los botones dejan elegir (sitio.js) #}
         <figure class="inicio-portada__foto" data-cambio>
             <div class="cambio">
-                <div class="cambio__capa cambio__capa--activa" data-capa="animada">
-                    {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz, en ilustración', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
+                <div class="cambio__capa cambio__capa--activa" data-capa="real">
+                    {{ foto('dra-claudia-portada', 'Dra. Claudia Yolima Díaz en la terraza de CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px', prioridad: true }) }}
                 </div>
-                <div class="cambio__capa" data-capa="real">
-                    {{ foto('dra-claudia-portada', 'Dra. Claudia Yolima Díaz en la terraza de CENPAIF', { tamanos: '(max-width: 767px) 80vw, 460px' }) }}
+                <div class="cambio__capa" data-capa="animada">
+                    {{ foto('claudia-saludo', 'Dra. Claudia Yolima Díaz, en ilustración', { tamanos: '(max-width: 767px) 80vw, 460px' }) }}
                 </div>
             </div>
             <figcaption>
@@ -40,8 +40,8 @@
                 <span>Psicóloga, Chía</span>
             </figcaption>
             <div class="cambio__botones" role="group" aria-label="Cómo ver a la Dra. Claudia">
-                <button type="button" data-ver="animada" aria-pressed="true">Animada</button>
-                <button type="button" data-ver="real" aria-pressed="false">Real</button>
+                <button type="button" data-ver="real" aria-pressed="true">Real</button>
+                <button type="button" data-ver="animada" aria-pressed="false"><svg class="cambio__chispa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2c.6 5 2.6 7.400 8 8-5.400.6-7.400 3-8 8-.6-5-2.600-7.400-8-8 5.400-.6 7.400-3 8-8Zm8 12.500c.3 2.100 1 2.800 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.2 2.700-.9 3-3Z"/></svg>Animada</button>
             </div>
         </figure>
     </div>
