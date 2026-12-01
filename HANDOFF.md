@@ -1175,3 +1175,4 @@ Míralo en el celular: <dirección de la vista previa>
   - Filas que se deslizan de lado con imán y puntitos: servicios, reseñas, por qué elegir, tarjetas, talleres, planes, fotos del espacio y pasos. Para sumar otra fila hay que agregarla en la lista de selectores del CSS y en la de `sitio.js`.
   - Contacto: cuatro botones grandes (Llamar, WhatsApp, Cómo llegar, Correo).
 - Entre 768 y 1024 px sigue el menú de tres rayas.
+- Celular (ajuste): el encabezado ya no acompaña al bajar; la barra de abajo es Inicio, Servicios, Agendar, WhatsApp y Nosotros; la hoja de Servicios incluye Alquiler de oficinas; la sección de contacto empieza plegada y se abre al tocar el título (`.contacto.plegada`), sin los botones Llamar y WhatsApp.

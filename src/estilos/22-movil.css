@@ -374,11 +374,6 @@
         fill: currentColor;
     }
 
-    .contacto__acciones li:nth-child(2) a {
-        background-color: #e4f6ec;
-        color: #0f7a40;
-    }
-
     /* El pie no queda tapado por la barra */
     .pie .derechos {
         padding-bottom: 28px;
@@ -390,5 +385,87 @@
     .hoja__panel,
     .puntos span {
         transition: none;
+    }
+}
+
+/* ---------- Ajustes pedidos el 1 dic ---------- */
+
+/* El título de contacto es un botón solo en celular; en computador se ve como texto */
+.contacto__plegar {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    cursor: default;
+}
+
+.contacto__plegar svg {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    /* El encabezado se queda arriba de la página: no acompaña al bajar */
+    .isla,
+    .isla.isla--compacta {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 70px;
+        padding: 0 16px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Contacto plegable */
+    .contacto__plegar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .contacto__plegar svg {
+        display: block;
+        flex: none;
+        width: 40px;
+        height: 40px;
+        padding: 9px;
+        border-radius: 50%;
+        background-color: var(--lavanda-niebla);
+        fill: none;
+        stroke: var(--indigo);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.3s;
+    }
+
+    .contacto__plegar[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    .contacto.plegada {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .contacto.plegada .contacto__nombre {
+        margin-bottom: 0;
+    }
+
+    .contacto.plegada .contacto__acciones,
+    .contacto.plegada .contacto__datos,
+    .contacto.plegada .formulario {
+        display: none;
+    }
+
+    .contacto__acciones {
+        margin-top: 20px;
     }
 }

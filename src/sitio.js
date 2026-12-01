@@ -360,10 +360,22 @@
 
 // ---------- Celular: barra de abajo, hoja de servicios y puntitos de las filas deslizables ----------
 (function () {
-    // "Más" abre el menú completo (el mismo del botón de las tres rayas)
-    var mas = document.querySelector('[data-abrir-menu]');
-    var rayas = document.querySelector('.menu__abrir');
-    if (mas && rayas) mas.addEventListener('click', function () { rayas.click(); });
+    // Contacto plegable: en celular empieza cerrado y se abre al tocar el título o al llegar con #contacto
+    var contacto = document.getElementById('contacto');
+    var plegar = contacto && contacto.querySelector('.contacto__plegar');
+    if (plegar) {
+        var chico = window.matchMedia('(max-width: 767px)');
+        var poner = function (abierto) {
+            contacto.classList.toggle('plegada', !abierto);
+            plegar.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        };
+        var acomodar = function () { poner(!chico.matches || location.hash === '#contacto'); };
+        plegar.addEventListener('click', function () { if (chico.matches) poner(contacto.classList.contains('plegada')); });
+        window.addEventListener('hashchange', function () { if (location.hash === '#contacto') poner(true); });
+        document.querySelectorAll('a[href$="#contacto"]').forEach(function (a) { a.addEventListener('click', function () { poner(true); }); });
+        if (chico.addEventListener) chico.addEventListener('change', acomodar);
+        acomodar();
+    }
 
     // Hoja que sube desde abajo
     function cerrarHoja(hoja) {

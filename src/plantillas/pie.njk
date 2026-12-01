@@ -1,14 +1,13 @@
 {# ---------- Contacto y ubicación (igual en todas las páginas) ---------- #}
 <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
-    <div class="contacto__caja">
+    <div class="contacto__caja" id="contacto-cuerpo">
         <div class="contacto__info">
-            <h2 class="contacto__titulo" id="contacto-titulo">Centro Psicológico CENPAIF</h2>
+            {# En celular este título es un botón que abre y cierra la sección (sitio.js) #}
+            <h2 class="contacto__titulo" id="contacto-titulo"><button type="button" class="contacto__plegar" aria-expanded="true" aria-controls="contacto-cuerpo">Centro Psicológico CENPAIF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2>
             <p class="contacto__nombre">Dra. Claudia Díaz</p>
 
             {# Celular: accesos grandes para tocar con el dedo #}
             <ul class="contacto__acciones">
-                <li><a href="{{ sitio.telefonoEnlace }}">{{ icono('telefono') }}Llamar</a></li>
-                <li><a href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener">{{ icono('whatsapp') }}WhatsApp</a></li>
                 <li><a href="{{ sitio.enlaces.comoLlegar }}" target="_blank" rel="noopener">{{ icono('casa') }}Cómo llegar</a></li>
                 <li><a href="mailto:{{ sitio.correo }}">{{ icono('correo') }}Correo</a></li>
             </ul>
