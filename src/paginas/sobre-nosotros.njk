@@ -75,23 +75,21 @@
     </div>
 </section>
 
-{# ---------- Nuestro espacio: las fotos entran una tras otra ---------- #}
+{# ---------- Nuestro espacio: mosaico de tres fotos, sin animación ---------- #}
 <section class="bloque bloque--niebla">
     <div class="bloque__caja">
-        <div data-aparece>
-            {{ m.titulo('Nuestro espacio en Chía', 'h2', 'titulo-ekit--verde') }}
-        </div>
-        <ul class="espacio-fotos espacio-fotos--escalera">
-            <li data-aparece>
-                {{ foto('consultorio-ventanal', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
+        {{ m.titulo('Nuestro espacio en Chía', 'h2', 'titulo-ekit--verde') }}
+        <ul class="mosaico">
+            <li class="mosaico__grande">
+                {{ foto('consultorio-vista', 'Consultorio de CENPAIF, con ventanal y vista a las montañas', { tamanos: '(max-width: 767px) 92vw, 660px' }) }}
                 <p>Consultorio</p>
             </li>
-            <li data-aparece>
-                {{ foto('terraza-panoramica', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
+            <li>
+                {{ foto('terraza-panoramica', 'Terraza del edificio, con vista a las montañas de Chía', { tamanos: '(max-width: 767px) 92vw, 460px' }) }}
                 <p>Terraza</p>
             </li>
-            <li data-aparece>
-                {{ foto('fachada-edificio', '', { tamanos: '(max-width: 767px) 92vw, 370px' }) }}
+            <li>
+                {{ foto('fachada-edificio', 'Fachada del edificio Offices Center Chía Elite', { tamanos: '(max-width: 767px) 92vw, 460px' }) }}
                 <p>Edificio Offices Center Chía Elite</p>
             </li>
         </ul>
@@ -100,7 +98,7 @@
 
 {# ---------- Cierre ---------- #}
 <section class="cierre cierre--niebla">
-    <div class="cierre__caja" data-aparece>
+    <div class="cierre__caja">
         <h2 class="cierre__frase">Nuestro compromiso con el bienestar emocional</h2>
         {{ m.boton('Agenda tu cita', sitio.enlaces.agenda) }}
     </div>
