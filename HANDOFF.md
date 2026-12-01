@@ -1125,3 +1125,10 @@ Míralo en el celular: <dirección de la vista previa>
 - Psicólogos en Chía ya usa la misma portada de borde a borde que los demás servicios.
 - Faltan por generar: portada de Sobre Nosotros y retrato 1:1 del equipo (siguen las fotos reales).
 - Se borraron las fotos de banco que quedaron sin uso.
+
+## 30 nov 2026 (noche): se retira la Batería de Riesgo Psicosocial
+
+- Se quitó el servicio completo: página, menú, tarjeta del inicio e ilustración. La dirección vieja redirige al inicio (`public/_redirects`).
+- Las tarjetas de servicios quedan en 6: dos filas de tres en computador, dos columnas en tableta, una en celular, todas 16:9.
+- Se quitó "juveniles" de la portada y "Psicología Infantil y Juvenil" de Psicólogos en Chía, y "infantil y juvenil" de las descripciones para Google.
+- Símbolo de WhatsApp: ahora es la forma oficial (`src/iconos/whatsapp.svg`).

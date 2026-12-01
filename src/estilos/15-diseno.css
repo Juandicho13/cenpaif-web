@@ -483,7 +483,7 @@ body {
     line-height: 1.5;
 }
 
-/* 12 columnas: tres tarjetas arriba y cuatro abajo, sin huecos */
+/* 12 columnas: seis tarjetas en dos filas de tres */
 .servicios__lista {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -494,7 +494,7 @@ body {
 }
 
 .servicios__lista>li {
-    grid-column: span 3;
+    grid-column: span 4;
 }
 
 .servicios__lista>li:nth-child(-n+3) {
@@ -597,19 +597,6 @@ body {
     .servicios__lista>li:nth-child(-n+3) {
         grid-column: span 1;
     }
-
-    .servicios__lista>li:last-child {
-        grid-column: 1 / -1;
-    }
-
-    .servicios__lista>li:last-child .servicio {
-        flex-direction: row;
-    }
-
-    .servicios__lista>li:last-child .servicio__foto {
-        width: 45%;
-        aspect-ratio: auto;
-    }
 }
 
 @media (max-width: 767px) {
@@ -628,15 +615,6 @@ body {
 
     .servicios__lista {
         grid-template-columns: 1fr;
-    }
-
-    .servicios__lista>li:last-child .servicio {
-        flex-direction: column;
-    }
-
-    .servicios__lista>li:last-child .servicio__foto {
-        width: auto;
-        aspect-ratio: 16 / 9;
     }
 }
 
@@ -1336,10 +1314,4 @@ body {
     .caja-servicio--orilla:has(.caja-servicio__fondo) .e-columna:has(.vidrio) {
         width: clamp(280px, 26vw, 380px);
     }
-}
-
-/* Tarjetas de servicios: las ilustraciones son 16:9 y se ven completas, sin cortar a nadie.
-   Cuando la última tarjeta va acostada, la imagen se centra en las personas. */
-.servicios__lista>li:last-child .servicio__foto img {
-    object-position: 78% center;
 }

@@ -31,7 +31,6 @@ export const sitio = {
             hijos: [
                 { texto: 'Psicólogos en Chía', url: '/psicologos-en-chia/' },
                 { texto: 'Terapia de Pareja', url: '/terapia-de-pareja/' },
-                { texto: 'Aplicación de Batería de Riesgo Psicosocial', url: '/aplicacion-de-bateria-de-riesgo-psicosocial/' },
                 { texto: 'Programa de Empoderamiento individual', url: '/programa-de-empoderamiento-individual/' },
                 { texto: 'Talleres Empresariales', url: '/talleres-empresariales/' },
                 { texto: 'Orientación Vocacional', url: '/orientacion-vocacional/' },
