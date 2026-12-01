@@ -29,12 +29,6 @@
                     </div>
                 </li>
             </ul>
-
-            <ul class="redes redes--claras">
-                {% for r in sitio.redes %}
-                <li><a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}">{{ icono(r.icono) }}</a></li>
-                {% endfor %}
-            </ul>
         </div>
 
         <form class="formulario" data-formulario-whatsapp>
@@ -69,9 +63,9 @@
         <p class="pie__lema">Centro Psicológico de Atención Integral Familiar y Empresarial</p>
         <ul class="pie__redes">
             <li><a href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener" aria-label="WhatsApp">{{ icono('whatsapp') }}</a></li>
-            {% for r in sitio.redes %}{% if r.icono == 'instagram' or r.icono == 'facebook' %}
+            {% for r in sitio.redes %}
             <li><a href="{{ r.url }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}">{{ icono(r.icono) }}</a></li>
-            {% endif %}{% endfor %}
+            {% endfor %}
         </ul>
         <nav aria-label="Enlaces del pie">
             <ul class="pie__enlaces">

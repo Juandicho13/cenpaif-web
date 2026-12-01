@@ -26,8 +26,9 @@
 /* Redes en círculos, como en GestandoValor */
 .pie__redes {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 22px;
+    gap: 16px 20px;
     margin: 14px 0 12px;
     padding: 0;
     list-style: none;
