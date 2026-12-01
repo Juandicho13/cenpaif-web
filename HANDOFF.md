@@ -1154,3 +1154,4 @@ Míralo en el celular: <dirección de la vista previa>
 - El botón "Ver video" va dentro de la tarjeta del taller (cuarto parámetro de `tallerTarjeta`). Los videos siguen en `public/videos/`.
 - Empoderamiento: portada y terraza con Claudia de blusa verde (`claudia-empoderamiento`, `claudia-terraza`).
 - Para preguntarle a la tía: "Complicidad emocional" e "Interacciones exitosas" tienen el mismo texto; los videos `taller-auto-estima` y `taller-inteligencia` están en "Interacciones exitosas" y "Parejas comunicativas" (así venían).
+- Talleres con color: cada ícono tiene su tono (`.taller-t--<icono>` define `--tono` en `19-talleres.css`); medallón relleno, brillo en la esquina, franja superior y botón de video del mismo tono.

@@ -144,3 +144,67 @@
     max-height: 82vh;
     border-radius: 20px;
 }
+
+/* ---------- Color por taller ----------
+   Cada ícono tiene su tono (--tono). El medallón va relleno con ese color, la tarjeta lleva
+   un brillo suave del mismo tono en la esquina y una franja arriba. */
+.taller-t {
+    --tono: var(--lavanda-fuerte);
+    position: relative;
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--tono) 22%, #fff);
+    background:
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--tono) 20%, transparent) 0%, transparent 55%),
+        color-mix(in srgb, var(--tono) 5%, #fff);
+}
+
+.taller-t::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--tono), color-mix(in srgb, var(--tono) 45%, #fff));
+}
+
+.taller-t--sonrisa { --tono: #d98a14; }
+.taller-t--dialogo { --tono: #2f7fd6; }
+.taller-t--mensajes { --tono: #5555bf; }
+.taller-t--estrella { --tono: #8b4fd6; }
+.taller-t--hoja { --tono: #17996a; }
+.taller-t--reloj { --tono: #e2643f; }
+.taller-t--corazon { --tono: #d4438a; }
+.taller-t--familia { --tono: #12939f; }
+
+.taller-t__medallon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--tono) 78%, #fff) 0%, var(--tono) 100%);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--tono) 35%, transparent), 0 0 0 7px color-mix(in srgb, var(--tono) 14%, transparent);
+    color: #fff;
+}
+
+.taller-t__medallon svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.9;
+}
+
+.taller-t:hover {
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--tono) 22%, transparent);
+}
+
+.taller-t__video {
+    background-color: var(--tono);
+}
+
+.taller-t__video:hover,
+.taller-t__video:focus-visible {
+    background-color: color-mix(in srgb, var(--tono) 80%, #000);
+}
+
+/* Tarjetas de beneficios: la rayita de arriba cambia de color */
+.tarjetas li:nth-child(4n+2)::before { background-color: #17996a; }
+.tarjetas li:nth-child(4n+3)::before { background-color: #d4438a; }
+.tarjetas li:nth-child(4n+4)::before { background-color: #d98a14; }

@@ -93,7 +93,7 @@
 
 {# Tarjeta de taller con medallón, título y texto. Si tiene video, lleva el botón "Ver video" adentro #}
 {% macro tallerTarjeta(icono_, titulo, texto, video_='') %}
-<li class="taller-t">
+<li class="taller-t taller-t--{{ icono_ }}">
     <span class="taller-t__medallon">{{ iconoTaller(icono_) }}</span>
     <h3>{{ titulo }}</h3>
     <p>{{ texto }}</p>
