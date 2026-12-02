@@ -1176,3 +1176,5 @@ Míralo en el celular: <dirección de la vista previa>
   - Contacto: cuatro botones grandes (Llamar, WhatsApp, Cómo llegar, Correo).
 - Entre 768 y 1024 px sigue el menú de tres rayas.
 - Celular (ajuste): el encabezado ya no acompaña al bajar; la barra de abajo es Inicio, Servicios, Agendar, WhatsApp y Nosotros; la hoja de Servicios incluye Alquiler de oficinas; la sección de contacto empieza plegada y se abre al tocar el título (`.contacto.plegada`), sin los botones Llamar y WhatsApp.
+
+- 2026-12-01: la foto "Real" de la portada pasa a ser la de la blusa verde (`dra-claudia-consultorio`), la misma de Sobre Nosotros. `dra-claudia-portada` (terraza, blusa azul) queda sin uso en `fotos/`.
