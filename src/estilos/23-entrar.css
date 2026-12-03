@@ -1,0 +1,41 @@
+/* ---------- "Entrar": lleva a la cuenta en la plataforma de citas ---------- */
+.isla__entrar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 999px;
+    color: var(--indigo);
+    font-family: var(--letra-texto);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.3s;
+}
+
+.isla__entrar:hover,
+.isla__entrar:focus-visible {
+    background-color: var(--lavanda-niebla);
+    color: var(--indigo);
+}
+
+/* Dentro del menú de celular va como botón claro, encima de "Escríbenos" */
+.isla__entrar--panel {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .isla > .isla__entrar {
+        display: none;
+    }
+
+    .isla__entrar--panel {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        padding: 15px 22px;
+        background-color: #fff;
+        font-size: 16px;
+    }
+}

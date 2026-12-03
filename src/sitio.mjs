@@ -14,6 +14,8 @@ export const sitio = {
         // Agenda de citas de la tía (Google Calendar). Ya no usa Doctoralia.
         // La plataforma propia de citas (repo cenpaif-backend). Antes era la agenda de Google: https://calendar.app.google/qhr7ZgQBvZDQM2Bb9
         agenda: 'https://cenpaif-plataforma.onrender.com/agendar/',
+        // Donde el paciente entra a ver sus citas (y el consultorio a su panel)
+        cuenta: 'https://cenpaif-plataforma.onrender.com/cuenta/',
         wompi: 'https://checkout.wompi.co/l/VPOS_vOjvu7',
         paypal: 'https://www.paypal.com/paypalme/CenClaudiaDiazOvalle',
         // Ficha de CENPAIF en Google Maps (botón "Cómo llegar")

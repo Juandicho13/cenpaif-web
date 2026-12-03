@@ -1180,3 +1180,5 @@ Míralo en el celular: <dirección de la vista previa>
 - 2026-12-01: la foto "Real" de la portada pasa a ser la de la blusa verde (`dra-claudia-consultorio`), la misma de Sobre Nosotros. `dra-claudia-portada` (terraza, blusa azul) queda sin uso en `fotos/`.
 
 - 2026-12-02: los botones "Agenda tu cita" y "Agendar" van a la plataforma propia (`sitio.enlaces.agenda` en `src/sitio.mjs`, hoy https://cenpaif-plataforma.onrender.com/agendar/). La política de privacidad ahora menciona la cuenta de la agenda en línea.
+
+- 2026-12-03: el encabezado tiene "Entrar" (`sitio.enlaces.cuenta`, estilos en `23-entrar.css`), que lleva a la cuenta en la plataforma. La barra de la plataforma copia las medidas de `06-encabezado.css`: si se cambia aquí, cambiar también `web/estilos.css` en cenpaif-backend.

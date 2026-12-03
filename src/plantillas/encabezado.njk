@@ -31,6 +31,7 @@
                 {% endfor %}
             </ul>
             <div class="menu__extra">
+                <a class="isla__entrar isla__entrar--panel" href="{{ sitio.enlaces.cuenta }}">Entrar a mi cuenta</a>
                 <a class="isla__accion" href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener">{{ icono('whatsapp') }}Escríbenos</a>
                 <ul class="redes">
                     {% for r in sitio.redes %}
@@ -41,5 +42,6 @@
         </div>
     </nav>
 
+    <a class="isla__entrar" href="{{ sitio.enlaces.cuenta }}">Entrar</a>
     <a class="isla__accion isla__accion--fija" href="{{ whatsapp('Hola, vengo de la página web de CENPAIF.') }}" target="_blank" rel="noopener">{{ icono('whatsapp') }}Escríbenos</a>
 </header>
