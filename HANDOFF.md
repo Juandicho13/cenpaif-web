@@ -1178,3 +1178,5 @@ Míralo en el celular: <dirección de la vista previa>
 - Celular (ajuste): el encabezado ya no acompaña al bajar; la barra de abajo es Inicio, Servicios, Agendar, WhatsApp y Nosotros; la hoja de Servicios incluye Alquiler de oficinas; la sección de contacto empieza plegada y se abre al tocar el título (`.contacto.plegada`), sin los botones Llamar y WhatsApp.
 
 - 2026-12-01: la foto "Real" de la portada pasa a ser la de la blusa verde (`dra-claudia-consultorio`), la misma de Sobre Nosotros. `dra-claudia-portada` (terraza, blusa azul) queda sin uso en `fotos/`.
+
+- 2026-12-02: los botones "Agenda tu cita" y "Agendar" van a la plataforma propia (`sitio.enlaces.agenda` en `src/sitio.mjs`, hoy https://cenpaif-plataforma.onrender.com/agendar/). La política de privacidad ahora menciona la cuenta de la agenda en línea.

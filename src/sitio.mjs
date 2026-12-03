@@ -12,7 +12,8 @@ export const sitio = {
     whatsapp: '573132712530',
     enlaces: {
         // Agenda de citas de la tía (Google Calendar). Ya no usa Doctoralia.
-        agenda: 'https://calendar.app.google/qhr7ZgQBvZDQM2Bb9',
+        // La plataforma propia de citas (repo cenpaif-backend). Antes era la agenda de Google: https://calendar.app.google/qhr7ZgQBvZDQM2Bb9
+        agenda: 'https://cenpaif-plataforma.onrender.com/agendar/',
         wompi: 'https://checkout.wompi.co/l/VPOS_vOjvu7',
         paypal: 'https://www.paypal.com/paypalme/CenClaudiaDiazOvalle',
         // Ficha de CENPAIF en Google Maps (botón "Cómo llegar")
