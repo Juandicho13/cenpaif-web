@@ -153,4 +153,20 @@
     </div>
 </section>
 
+{# ---------- Alquiler de oficina (la tía lo quiere al final del inicio, fuera del menú; textos de su página de alquiler) ---------- #}
+<section class="bloque bloque--blanco">
+    <div class="bloque__caja quienes">
+        <div class="quienes__texto">
+            {{ m.titulo('Co-working en Chía', 'h2', 'titulo-ekit--verde') }}
+            <div class="texto-gilroy">
+                <p>Oficina gerencial privada, por horas o por planes. Escoge nuestros planes o elige el de tu conveniencia. Horas fijas o seleccionadas, según tu preferencia.</p>
+            </div>
+            {{ m.boton('Alquiler de oficinas', '/alquiler-de-oficina-por-horas/', 'izquierda') }}
+        </div>
+        <figure class="quienes__foto quienes__foto--centro">
+            {{ foto('consultorio-ventanal', 'Oficina gerencial privada con ventanal a las montañas', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+        </figure>
+    </div>
+</section>
+
 {% endblock %}

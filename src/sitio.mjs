@@ -41,7 +41,6 @@ export const sitio = {
             ]
         },
         { texto: 'Sobre Nosotros', url: '/sobre-nosotros/' },
-        { texto: 'Alquiler de oficinas', url: '/alquiler-de-oficina-por-horas/' },
         { texto: 'Contacto', url: '#contacto' }
     ]
 };
