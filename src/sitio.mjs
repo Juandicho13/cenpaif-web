@@ -16,6 +16,8 @@ export const sitio = {
         agenda: 'https://cenpaif-plataforma.onrender.com/agendar/',
         // Donde el paciente entra a ver sus citas (y el consultorio a su panel)
         cuenta: 'https://cenpaif-plataforma.onrender.com/cuenta/',
+        // Talleres con inscripción y pago en línea (los publica la doctora desde su panel)
+        talleres: 'https://cenpaif-plataforma.onrender.com/talleres/',
         wompi: 'https://checkout.wompi.co/l/VPOS_vOjvu7',
         paypal: 'https://www.paypal.com/paypalme/CenClaudiaDiazOvalle',
         // Ficha de CENPAIF en Google Maps (botón "Cómo llegar")
@@ -40,6 +42,7 @@ export const sitio = {
                 { texto: 'Talleres de Inteligencia Emocional', url: '/talleres-de-inteligencia-emocional/' }
             ]
         },
+        { texto: 'Talleres', url: 'https://cenpaif-plataforma.onrender.com/talleres/' },
         { texto: 'Sobre Nosotros', url: '/sobre-nosotros/' },
         { texto: 'Contacto', url: '#contacto' }
     ]
