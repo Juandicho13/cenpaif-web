@@ -8,7 +8,7 @@
 {% extends "base.njk" %}
 {% import "macros.njk" as m %}
 
-{% set formulario = 'https://docs.google.com/forms/d/e/1FAIpQLSexQWdDP3Yh4ZwiszT7yjvsJppI-YIYPyG5tT1F_bMo632D1w/viewform' %}
+{% set formulario = 'https://cenpaif-plataforma.onrender.com/alquiler/' %}
 {% set mensaje = 'Hola, quiero información sobre el alquiler de la oficina.' %}
 
 {# Fotos del espacio: [foto, descripción] (se abren en el visor) #}
@@ -136,7 +136,7 @@
         {{ m.titulo('Cómo solicitar la oficina', 'h2', 'titulo-ekit--verde') }}
         <ol class="pasos">
             <li>
-                <h3>Diligencia el formulario</h3>
+                <h3>Llena la solicitud</h3>
                 <p>Y anexa los documentos solicitados: cédula, RUT, cámara de comercio y tarjeta profesional si aplica.</p>
                 {{ m.boton('Solicita la oficina', formulario, 'izquierda') }}
             </li>
