@@ -63,12 +63,12 @@ body {
 
 .isla__logo img {
     width: auto;
-    height: 58px;
+    height: 76px;
     transition: height 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .isla--compacta .isla__logo img {
-    height: 42px;
+    height: 52px;
 }
 
 /* Botón "Escríbenos" */
@@ -262,7 +262,11 @@ body {
     }
 
     .isla__logo img {
-        height: 48px;
+        height: 64px;
+    }
+
+    .isla--compacta .isla__logo img {
+        height: 52px;
     }
 
     .isla__accion--fija {
