@@ -465,7 +465,11 @@
 
     /* Las ideas cortas se leen mejor alineadas a la izquierda */
     main .ideas p,
-    main .quienes__entrada {
+    main .quienes__entrada,
+    main .mosaico p,
+    main .recorrido__panel--hito p,
+    main .resena__fecha,
+    main .resena__nombre {
         text-align: left;
         -webkit-hyphens: manual;
         hyphens: manual;
