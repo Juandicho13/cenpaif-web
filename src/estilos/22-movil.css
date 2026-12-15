@@ -517,8 +517,8 @@
     main li > p,
     .inicio-portada p {
         text-align: justify;
-        -webkit-hyphens: auto;
-        hyphens: auto;
+        -webkit-hyphens: none;
+        hyphens: none;
     }
 
     /* Mientras se ven "Agenda tu cita" y "Escríbenos por WhatsApp" arriba, la barra no los repite.
