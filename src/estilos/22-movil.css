@@ -701,25 +701,6 @@
     100% { transform: translate(-30px, 50px) scale(0.92); opacity: 0.8; }
 }
 
-/* ---------- Celular: al bajar, la página se acomoda sola al comienzo de la sección más cercana ----------
-   "proximity" solo ayuda cuando el inicio de una sección queda cerca; si la sección es larga se lee con normalidad. */
-@media (max-width: 767px) {
-    html {
-        scroll-snap-type: y proximity;
-    }
-
-    main > section,
-    .contacto,
-    .pie {
-        scroll-snap-align: start;
-        scroll-margin-top: 0;
-    }
-
-    /* La portada se acomoda arriba de todo, con el logo */
-    main > section:first-child {
-        scroll-snap-align: none;
-    }
-}
 
 /* Las tarjetas de las filas deslizables nunca tienen scroll propio */
 @media (max-width: 767px) {
@@ -731,5 +712,27 @@
     .fotos-espacio > li,
     .pasos--tres > li {
         overflow: visible;
+    }
+}
+
+/* ---------- Celular: todo un poco más pequeño y más junto ----------
+   El contenido se ve al 90 % (letras, tarjetas, fotos y espacios a la vez, sin perder proporción).
+   El encabezado y la barra de abajo quedan como están. */
+@media (max-width: 767px) {
+    main,
+    .contacto,
+    .pie {
+        zoom: 0.9;
+    }
+
+    .bloque,
+    .servicios {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .contacto {
+        padding-top: 28px;
+        padding-bottom: 28px;
     }
 }
