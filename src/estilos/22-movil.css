@@ -384,6 +384,11 @@
         overflow: hidden;
     }
 
+    /* Título de la portada centrado */
+    .inicio-portada__titulo {
+        text-align: center;
+    }
+
     /* Textos justificados */
     main p,
     main li > p,
