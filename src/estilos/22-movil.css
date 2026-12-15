@@ -372,26 +372,35 @@
         display: none;
     }
 
-    /* Reseñas: cada tarjeta del alto de su texto, sin espacio vacío */
+    /* Reseñas: en celular, 4 una debajo de otra (sin deslizar), compactas y fáciles de leer */
     .resenas__lista {
-        align-items: flex-start;
+        display: grid;
+        gap: 12px;
+        margin-inline: 0;
+        padding: 6px 0 0;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .resenas__lista > li {
+        width: auto;
+        max-width: none;
+    }
+
+    .resenas__lista > li:nth-child(n + 5) {
+        display: none;
+    }
+
+    .resenas__lista .resena {
+        gap: 10px;
+        padding: 18px 20px;
     }
 
     .resenas__lista .resena__texto {
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 6;
+        -webkit-line-clamp: 5;
         overflow: hidden;
-    }
-
-    /* Botones que en celular sobran (WhatsApp ya está en la barra de abajo) */
-    .solo-computador {
-        display: none !important;
-    }
-
-    /* Título de la portada centrado */
-    .inicio-portada__titulo {
-        text-align: center;
     }
 
     /* Textos justificados */
