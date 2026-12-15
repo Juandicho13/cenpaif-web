@@ -384,6 +384,11 @@
         overflow: hidden;
     }
 
+    /* Botones que en celular sobran (WhatsApp ya está en la barra de abajo) */
+    .solo-computador {
+        display: none !important;
+    }
+
     /* Título de la portada centrado */
     .inicio-portada__titulo {
         text-align: center;
