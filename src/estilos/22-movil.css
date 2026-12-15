@@ -420,12 +420,38 @@
     }
 
     /* La barra blanca de arriba se desvanece hacia la portada: el fondo blanco se alarga
-       y se va volviendo transparente de a poco, sin línea ni corte */
-    .isla:not(.isla--compacta)::before {
-        bottom: -96px;
-        border-bottom-color: transparent;
-        -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 1.00) 40%, rgba(0, 0, 0, 0.97) 46%, rgba(0, 0, 0, 0.90) 52%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.65) 64%, rgba(0, 0, 0, 0.50) 70%, rgba(0, 0, 0, 0.35) 76%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.10) 88%, rgba(0, 0, 0, 0.03) 94%, rgba(0, 0, 0, 0.00) 100%);
-        mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 1.00) 40%, rgba(0, 0, 0, 0.97) 46%, rgba(0, 0, 0, 0.90) 52%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.65) 64%, rgba(0, 0, 0, 0.50) 70%, rgba(0, 0, 0, 0.35) 76%, rgba(0, 0, 0, 0.22) 82%, rgba(0, 0, 0, 0.10) 88%, rgba(0, 0, 0, 0.03) 94%, rgba(0, 0, 0, 0.00) 100%);
+       y se va volviendo transparente con una curva muy suave; un grano fino evita las franjas */
+    .isla::before,
+    .isla.isla--compacta::before {
+        bottom: -130px;
+        border: 0;
+        border-radius: 0;
+        background-color: #fff;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .45 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 1.000) 30.0%, rgba(0, 0, 0, 0.999) 33.5%, rgba(0, 0, 0, 0.991) 37.0%, rgba(0, 0, 0, 0.973) 40.5%, rgba(0, 0, 0, 0.942) 44.0%, rgba(0, 0, 0, 0.896) 47.5%, rgba(0, 0, 0, 0.837) 51.0%, rgba(0, 0, 0, 0.765) 54.5%, rgba(0, 0, 0, 0.683) 58.0%, rgba(0, 0, 0, 0.593) 61.5%, rgba(0, 0, 0, 0.500) 65.0%, rgba(0, 0, 0, 0.407) 68.5%, rgba(0, 0, 0, 0.317) 72.0%, rgba(0, 0, 0, 0.235) 75.5%, rgba(0, 0, 0, 0.163) 79.0%, rgba(0, 0, 0, 0.104) 82.5%, rgba(0, 0, 0, 0.058) 86.0%, rgba(0, 0, 0, 0.027) 89.5%, rgba(0, 0, 0, 0.009) 93.0%, rgba(0, 0, 0, 0.001) 96.5%, rgba(0, 0, 0, 0.000) 100.0%);
+        mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 1.000) 30.0%, rgba(0, 0, 0, 0.999) 33.5%, rgba(0, 0, 0, 0.991) 37.0%, rgba(0, 0, 0, 0.973) 40.5%, rgba(0, 0, 0, 0.942) 44.0%, rgba(0, 0, 0, 0.896) 47.5%, rgba(0, 0, 0, 0.837) 51.0%, rgba(0, 0, 0, 0.765) 54.5%, rgba(0, 0, 0, 0.683) 58.0%, rgba(0, 0, 0, 0.593) 61.5%, rgba(0, 0, 0, 0.500) 65.0%, rgba(0, 0, 0, 0.407) 68.5%, rgba(0, 0, 0, 0.317) 72.0%, rgba(0, 0, 0, 0.235) 75.5%, rgba(0, 0, 0, 0.163) 79.0%, rgba(0, 0, 0, 0.104) 82.5%, rgba(0, 0, 0, 0.058) 86.0%, rgba(0, 0, 0, 0.027) 89.5%, rgba(0, 0, 0, 0.009) 93.0%, rgba(0, 0, 0, 0.001) 96.5%, rgba(0, 0, 0, 0.000) 100.0%);
+    }
+
+    /* En las demás páginas el contenido empieza debajo del desvanecido, no encima */
+    body:not(:has(.inicio-portada)) main > :first-child {
+        border-top: 60px solid transparent;
+        background-origin: border-box;
+    }
+
+    /* La portada de las páginas internas tiene un brillo que se cortaría con el borde: ahí se usa espacio interno */
+    body main > .pagina-portada:first-child {
+        border-top: 0;
+        padding-top: 96px;
+    }
+
+    /* Logo grande: aprovecha la parte que se desvanece */
+    .isla .isla__logo img,
+    .isla.isla--compacta .isla__logo img {
+        height: 92px;
+        margin-top: 26px;
+        transition: none;
     }
 
     /* Textos justificados */

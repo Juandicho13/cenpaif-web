@@ -77,7 +77,8 @@
     // Isla dinámica: al bajar un poco la cápsula del encabezado se encoge
     var isla = document.querySelector('[data-isla]');
     if (isla) {
-        var compactar = function () { isla.classList.toggle('isla--compacta', window.scrollY > 40); };
+        // En celular el encabezado se queda quieto: no se encoge al bajar
+        var compactar = function () { isla.classList.toggle('isla--compacta', window.scrollY > 40 && !window.matchMedia('(max-width: 767px)').matches); };
         window.addEventListener('scroll', compactar, { passive: true });
         compactar();
     }
