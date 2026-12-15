@@ -31,7 +31,7 @@
     /* ----- Barra de abajo ----- */
     /* El espacio para la barra va dentro del pie, así no queda una franja vacía al final */
     .pie {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
     }
 
     .whatsapp-flotante {
@@ -39,15 +39,18 @@
     }
 
     .barra-movil {
+        --suave: cubic-bezier(0.32, 0.72, 0, 1);
         position: fixed;
-        left: 10px;
-        right: 10px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        bottom: calc(4px + env(safe-area-inset-bottom, 0px));
         z-index: 9000;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
         align-items: end;
-        padding: 7px 6px;
+        width: min(340px, calc(100% - 28px));
+        padding: 4px 5px;
+        transform: translateX(-50%);
+        transition: width 0.7s var(--suave), grid-template-columns 0.7s var(--suave);
         border: 1px solid rgba(43, 40, 112, 0.08);
         border-radius: 26px;
         background-color: rgba(255, 255, 255, 0.94);
@@ -61,20 +64,23 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        min-height: 52px;
-        padding: 6px 2px;
+        gap: 3px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 5px 2px;
         border: 0;
         border-radius: 18px;
         background: none;
         color: #6b6a86;
-        font: 600 11px/1 var(--letra-texto);
+        font: 600 10.5px/1 var(--letra-texto);
+        white-space: nowrap;
         -webkit-tap-highlight-color: transparent;
+        transition: opacity 0.5s var(--suave), transform 0.7s var(--suave), margin 0.7s var(--suave);
     }
 
     .barra-movil__item svg {
-        width: 23px;
-        height: 23px;
+        width: 21px;
+        height: 21px;
         fill: none;
         stroke: currentColor;
         stroke-width: 1.8;
@@ -101,8 +107,8 @@
     }
 
     .barra-movil__item--principal {
-        margin: -22px 4px 0;
-        padding: 10px 2px 8px;
+        margin: -14px 3px 0;
+        padding: 8px 2px 7px;
         border-radius: 20px;
         background: linear-gradient(160deg, var(--lavanda-fuerte), var(--indigo));
         box-shadow: 0 10px 22px rgba(43, 40, 112, 0.35);
@@ -412,24 +418,34 @@
         hyphens: auto;
     }
 
-    /* Mientras se ven "Agenda tu cita" y "Escríbenos por WhatsApp" arriba, la barra no los repite */
-    .barra-movil {
-        transition: grid-template-columns 0.35s var(--curva);
-    }
-
+    /* Mientras se ven "Agenda tu cita" y "Escríbenos por WhatsApp" arriba, la barra no los repite.
+       Al bajar, la barra se abre despacio y Agendar y WhatsApp aparecen creciendo suave. */
     .barra-movil.sin-repetir {
-        grid-template-columns: repeat(3, 1fr);
+        width: min(250px, calc(100% - 28px));
+        grid-template-columns: 1fr 1fr 0fr 0fr 1fr;
     }
 
     .barra-movil.sin-repetir .barra-movil__item--principal,
     .barra-movil.sin-repetir .barra-movil__item--wa {
-        display: none;
+        opacity: 0;
+        transform: scale(0.6) translateY(6px);
+        margin-inline: 0;
+        overflow: hidden;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.5s var(--suave), margin 0.7s var(--suave);
+    }
+
+    .barra-movil__item--principal,
+    .barra-movil__item--wa {
+        transition-delay: 0.12s;
     }
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
     .hoja__fondo,
     .hoja__panel,
+    .barra-movil,
+    .barra-movil__item,
     .puntos span {
         transition: none;
     }
