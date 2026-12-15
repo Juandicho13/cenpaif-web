@@ -13,11 +13,11 @@ export const sitio = {
     enlaces: {
         // Agenda de citas de la tía (Google Calendar). Ya no usa Doctoralia.
         // La plataforma propia de citas (repo cenpaif-backend). Antes era la agenda de Google: https://calendar.app.google/qhr7ZgQBvZDQM2Bb9
-        agenda: 'https://cenpaif-plataforma.onrender.com/agendar/',
+        agenda: 'https://app.cenpaif.com/agendar/',
         // Donde el paciente entra a ver sus citas (y el consultorio a su panel)
-        cuenta: 'https://cenpaif-plataforma.onrender.com/cuenta/',
+        cuenta: 'https://app.cenpaif.com/cuenta/',
         // Talleres con inscripción y pago en línea (los publica la doctora desde su panel)
-        talleres: 'https://cenpaif-plataforma.onrender.com/talleres/',
+        talleres: 'https://app.cenpaif.com/talleres/',
         wompi: 'https://checkout.wompi.co/l/VPOS_vOjvu7',
         paypal: 'https://www.paypal.com/paypalme/CenClaudiaDiazOvalle',
         // Ficha de CENPAIF en Google Maps (botón "Cómo llegar")
@@ -42,7 +42,7 @@ export const sitio = {
                 { texto: 'Talleres de Inteligencia Emocional', url: '/talleres-de-inteligencia-emocional/' }
             ]
         },
-        { texto: 'Talleres', url: 'https://cenpaif-plataforma.onrender.com/talleres/' },
+        { texto: 'Talleres', url: 'https://app.cenpaif.com/talleres/' },
         { texto: 'Sobre Nosotros', url: '/sobre-nosotros/' },
         { texto: 'Contacto', url: '#contacto' }
     ]
