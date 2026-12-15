@@ -425,3 +425,37 @@
         marcar();
     });
 })();
+
+// ---------- Celular: los elementos entran suave al ir bajando ----------
+(function () {
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    var piezas = document.querySelectorAll(
+        'main h2, main .quienes__entrada, main .ideas > li, main .quienes__foto, main .servicios__lista > li, ' +
+        'main .por-que__lista > li, main .resenas__lista > li, main .resenas__google, main .boton-envoltura, ' +
+        'main .e-seccion p, main .tarjetas > li, main .planes > li, main .pasos > li, .pie__caja > *'
+    );
+    if (!piezas.length) return;
+    document.documentElement.classList.add('con-entrada');
+    // Las que comparten contenedor entran una tras otra
+    var cuenta = new Map();
+    piezas.forEach(function (el) {
+        var padre = el.parentElement;
+        var n = cuenta.get(padre) || 0;
+        cuenta.set(padre, n + 1);
+        el.setAttribute('data-entra', '');
+        el.style.setProperty('--orden', Math.min(n, 5));
+    });
+    var ojo = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('entro'); ojo.unobserve(e.target); }
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    piezas.forEach(function (el) {
+        // Lo que ya está a la vista al abrir la página no se esconde
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92) { el.classList.add('entro'); return; }
+        ojo.observe(el);
+    });
+})();
