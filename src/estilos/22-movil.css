@@ -414,6 +414,11 @@
         display: none !important;
     }
 
+    /* En celular la portada no lleva botones: Agendar y WhatsApp están siempre en la barra de abajo */
+    .inicio-portada__botones {
+        display: none;
+    }
+
     /* Título de la portada centrado */
     .inicio-portada__titulo {
         text-align: center;
