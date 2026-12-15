@@ -436,21 +436,21 @@
 
     /* En las demás páginas el contenido empieza debajo del desvanecido, no encima */
     body:not(:has(.inicio-portada)) main > :first-child {
-        border-top: 60px solid transparent;
+        border-top: 96px solid transparent;
         background-origin: border-box;
     }
 
     /* La portada de las páginas internas tiene un brillo que se cortaría con el borde: ahí se usa espacio interno */
     body main > .pagina-portada:first-child {
         border-top: 0;
-        padding-top: 96px;
+        padding-top: 132px;
     }
 
     /* Logo grande: aprovecha la parte que se desvanece */
     .isla .isla__logo img,
     .isla.isla--compacta .isla__logo img {
-        height: 92px;
-        margin-top: 26px;
+        height: 118px;
+        margin-top: 62px;
         transition: none;
     }
 
