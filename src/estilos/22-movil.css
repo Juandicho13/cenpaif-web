@@ -696,3 +696,23 @@
     50% { transform: translate(60px, -40px) scale(1.18); opacity: 1; }
     100% { transform: translate(-30px, 50px) scale(0.92); opacity: 0.8; }
 }
+
+/* ---------- Celular: al bajar, la página se acomoda sola al comienzo de la sección más cercana ----------
+   "proximity" solo ayuda cuando el inicio de una sección queda cerca; si la sección es larga se lee con normalidad. */
+@media (max-width: 767px) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    main > section,
+    .contacto,
+    .pie {
+        scroll-snap-align: start;
+        scroll-margin-top: 0;
+    }
+
+    /* La portada se acomoda arriba de todo, con el logo */
+    main > section:first-child {
+        scroll-snap-align: none;
+    }
+}
