@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
+    {# La dirección de prueba de Cloudflare lleva siempre a cenpaif.com #}
+    <script>if (/\.workers\.dev$/.test(location.hostname)) location.replace("https://cenpaif.com" + location.pathname + location.search + location.hash);</script>
     <title>{{ titulo }}</title>
     <meta name="description" content="{{ descripcion }}">
     {% if ruta == '/404' %}
