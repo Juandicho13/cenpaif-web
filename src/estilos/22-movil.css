@@ -253,6 +253,10 @@
         margin-inline: -16px;
         padding: 6px 16px 18px;
         overflow-x: auto;
+        /* Solo se deslizan de lado: el gesto de bajar pasa a la página */
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
         scroll-snap-type: x mandatory;
         scroll-padding-inline: 16px;
         -webkit-overflow-scrolling: touch;
@@ -714,5 +718,18 @@
     /* La portada se acomoda arriba de todo, con el logo */
     main > section:first-child {
         scroll-snap-align: none;
+    }
+}
+
+/* Las tarjetas de las filas deslizables nunca tienen scroll propio */
+@media (max-width: 767px) {
+    .servicios__lista > li,
+    .por-que__lista > li,
+    .tarjetas > li,
+    .talleres > li,
+    .planes > li,
+    .fotos-espacio > li,
+    .pasos--tres > li {
+        overflow: visible;
     }
 }
