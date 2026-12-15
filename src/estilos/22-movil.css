@@ -16,33 +16,22 @@
         display: none;
     }
 
-    .isla__llamar {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        height: 42px;
-        margin-left: auto;
-        padding: 0 16px 0 13px;
-        border-radius: 999px;
-        background-color: var(--lavanda-niebla);
-        color: var(--indigo);
-        font-size: 14.5px;
-        font-weight: 700;
+    /* Logo solo, en el centro (el teléfono está en la barra de abajo y en contacto) */
+    .isla {
+        justify-content: center;
     }
 
-    .isla__llamar svg {
-        width: 17px;
-        height: 17px;
-        fill: currentColor;
-    }
-
+    /* El menú no ocupa espacio en la barra (está abajo), así el logo queda centrado de verdad */
     .isla .menu {
+        position: absolute;
+        right: 0;
         flex: none;
     }
 
     /* ----- Barra de abajo ----- */
-    body {
-        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    /* El espacio para la barra va dentro del pie, así no queda una franja vacía al final */
+    .pie {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     }
 
     .whatsapp-flotante {
@@ -374,9 +363,48 @@
         fill: currentColor;
     }
 
-    /* El pie no queda tapado por la barra */
     .pie .derechos {
-        padding-bottom: 28px;
+        padding-bottom: 12px;
+    }
+
+    /* WhatsApp ya está en la barra de abajo: no se repite en las redes del pie */
+    .pie__redes li:first-child {
+        display: none;
+    }
+
+    /* Reseñas: cada tarjeta del alto de su texto, sin espacio vacío */
+    .resenas__lista {
+        align-items: flex-start;
+    }
+
+    .resenas__lista .resena__texto {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 6;
+        overflow: hidden;
+    }
+
+    /* Textos justificados */
+    main p,
+    main li > p,
+    .inicio-portada p {
+        text-align: justify;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    /* Mientras se ven "Agenda tu cita" y "Escríbenos por WhatsApp" arriba, la barra no los repite */
+    .barra-movil {
+        transition: grid-template-columns 0.35s var(--curva);
+    }
+
+    .barra-movil.sin-repetir {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .barra-movil.sin-repetir .barra-movil__item--principal,
+    .barra-movil.sin-repetir .barra-movil__item--wa {
+        display: none;
     }
 }
 

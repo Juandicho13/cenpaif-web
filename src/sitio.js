@@ -360,6 +360,15 @@
 
 // ---------- Celular: barra de abajo, hoja de servicios y puntitos de las filas deslizables ----------
 (function () {
+    // En el inicio, mientras se ven los botones de la portada, la barra esconde Agendar y WhatsApp
+    var barra = document.querySelector('.barra-movil');
+    var botonesPortada = document.querySelector('.inicio-portada__botones');
+    if (barra && botonesPortada && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entradas) {
+            barra.classList.toggle('sin-repetir', entradas[0].isIntersecting);
+        }).observe(botonesPortada);
+    }
+
     // Contacto plegable: en celular empieza cerrado y se abre al tocar el título o al llegar con #contacto
     var contacto = document.getElementById('contacto');
     var plegar = contacto && contacto.querySelector('.contacto__plegar');
