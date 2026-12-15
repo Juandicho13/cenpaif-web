@@ -36,7 +36,7 @@
         <div class="pagina-portada__texto">
             <h1 class="pagina-portada__titulo">Co-working en Chía</h1>
             <p class="pagina-portada__lema">Oficina gerencial privada, por horas o por planes</p>
-            <ul class="chips">
+            <ul class="chips chips--alquiler">
                 <li>Alquiler de oficina gerencial privada por jornadas</li>
                 <li>Proyecta una imagen de confianza y prestigio</li>
                 <li>Oficina gerencial amoblada privada</li>
@@ -44,7 +44,7 @@
             </ul>
             <div class="pagina-portada__botones">
                 {{ m.boton('Solicita la oficina', formulario, 'izquierda') }}
-                {{ m.boton('Escríbenos por WhatsApp', whatsapp(mensaje), 'izquierda', 'boton-envoltura--suave') }}
+                {{ m.boton('Escríbenos por WhatsApp', whatsapp(mensaje), 'izquierda', 'boton-envoltura--suave solo-computador') }}
             </div>
         </div>
         <figure class="pagina-portada__foto pagina-portada__foto--redonda">
@@ -143,7 +143,7 @@
             <li>
                 <h3>Solicita la fecha por WhatsApp</h3>
                 <p>Escríbenos al <a href="{{ whatsapp(mensaje) }}" target="_blank" rel="noopener">313 2712530</a> para agendar la fecha según el plan que escogiste.</p>
-                {{ m.boton('Escríbenos por WhatsApp', whatsapp(mensaje), 'izquierda') }}
+                {{ m.boton('Escríbenos por WhatsApp', whatsapp(mensaje), 'izquierda', 'solo-computador') }}
             </li>
         </ol>
     </div>

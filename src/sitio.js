@@ -404,7 +404,7 @@
     // Puntitos: uno por tarjeta, y se marca la que está a la vista
     var celular = window.matchMedia('(max-width: 767px)');
     if (!celular.matches) return;
-    var filas = document.querySelectorAll('.servicios__lista, .por-que__lista, .tarjetas, .talleres, .planes, .fotos-espacio, .pasos--tres');
+    var filas = document.querySelectorAll('.servicios__lista, .por-que__lista, .tarjetas, .talleres, .fotos-espacio, .pasos--tres');
     filas.forEach(function (fila) {
         var hijos = fila.children;
         if (hijos.length < 2) return;
