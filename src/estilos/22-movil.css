@@ -409,6 +409,32 @@
         overflow: hidden;
     }
 
+    /* Botones que en celular sobran (WhatsApp ya está en la barra de abajo) */
+    .solo-computador {
+        display: none !important;
+    }
+
+    /* Título de la portada centrado */
+    .inicio-portada__titulo {
+        text-align: center;
+    }
+
+    /* La barra blanca de arriba se funde con lo que sigue, sin corte recto */
+    .isla:not(.isla--compacta)::before {
+        border-bottom-color: transparent;
+    }
+
+    .isla:not(.isla--compacta)::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 34px;
+        background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, 0.7) 30%, rgba(255, 255, 255, 0.25) 65%, rgba(255, 255, 255, 0) 100%);
+        pointer-events: none;
+    }
+
     /* Textos justificados */
     main p,
     main li > p,
