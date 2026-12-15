@@ -406,7 +406,7 @@ body {
 
 @media (max-width: 767px) {
     .inicio-portada {
-        padding: 92px 18px 96px;
+        padding: 92px 18px 140px;
     }
 
     .inicio-portada__caja {
