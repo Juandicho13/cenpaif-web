@@ -31,7 +31,12 @@
     /* ----- Barra de abajo ----- */
     /* El espacio para la barra va dentro del pie, así no queda una franja vacía al final */
     .pie {
-        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pie .pie__caja {
+        padding-top: 30px;
+        padding-bottom: 20px;
     }
 
     .whatsapp-flotante {
@@ -374,7 +379,8 @@
     }
 
     .pie .derechos {
-        padding-bottom: 12px;
+        padding-top: 14px;
+        padding-bottom: 6px;
     }
 
     /* WhatsApp ya está en la barra de abajo: no se repite en las redes del pie */
@@ -499,8 +505,8 @@
     .pie {
         position: relative;
         overflow: hidden;
-        margin-top: 24px;
-        padding-top: 56px;
+        margin-top: 8px;
+        padding-top: 0;
         border-radius: 34px 34px 0 0;
         background: radial-gradient(120% 70% at 50% 0%, #3a3790 0%, var(--indigo-noche) 62%);
         box-shadow: 0 -18px 50px rgba(43, 40, 112, 0.18);
@@ -611,8 +617,8 @@
     }
 
     .contacto.plegada {
-        padding-top: 30px;
-        padding-bottom: 30px;
+        padding-top: 18px;
+        padding-bottom: 18px;
     }
 
     .contacto.plegada .contacto__nombre {
