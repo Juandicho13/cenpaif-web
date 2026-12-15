@@ -399,6 +399,11 @@ body {
         gap: 32px;
     }
 
+    /* En una sola columna la foto va después del texto: así no quedan dos imágenes seguidas */
+    .quienes__foto {
+        order: 2;
+    }
+
     .resenas__lista {
         grid-template-columns: 1fr 1fr;
     }

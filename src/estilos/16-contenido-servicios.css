@@ -289,7 +289,7 @@
 
 @media (max-width: 767px) {
     .quienes--invertida .quienes__foto {
-        order: 0;
+        order: 2;
     }
 
     .tarjetas,

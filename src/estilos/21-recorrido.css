@@ -251,6 +251,13 @@
     line-height: 1.2;
 }
 
+@media (max-width: 1024px) {
+    /* La portada ya muestra una foto: aquí el retrato va después de la historia, no pegado a la otra foto */
+    .historia__retrato {
+        order: 2;
+    }
+}
+
 @media (max-width: 767px) {
     .mosaico {
         grid-template-columns: 1fr;
