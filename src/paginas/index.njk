@@ -55,9 +55,22 @@
         </figure>
         <div class="quienes__texto">
             {{ m.titulo('Un centro de psicología cercano para adultos, adolescentes y familias', 'h2', 'titulo-ekit--verde') }}
-            <div class="texto-gilroy">
-                <p><strong>CENPAIF</strong> es un centro de psicología que presta atención personalizada y cercana para ayudar a adultos, adolescentes y familias a mejorar su bienestar emocional. Con un equipo altamente capacitado en terapias de tercera generación, combinamos técnicas de psicoterapia cognitivo conductual y emocional para lograr resultados en corto tiempo. Desde depresión y ansiedad hasta empoderamiento y calidad de vida familiar, cada sesión en CENPAIF se centra en ayudarte a desarrollar seguridad personal y encontrar equilibrio.</p>
-            </div>
+            {# Mismo texto de la tía, partido en una entrada y tres ideas para que se lea sin esfuerzo #}
+            <p class="quienes__entrada"><strong>CENPAIF</strong> es un centro de psicología que presta atención personalizada y cercana para ayudar a adultos, adolescentes y familias a mejorar su bienestar emocional.</p>
+            <ul class="ideas">
+                <li>
+                    <span class="ideas__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg></span>
+                    <div><strong>Terapias de tercera generación</strong><p>Un equipo altamente capacitado que combina técnicas de psicoterapia cognitivo conductual y emocional para lograr resultados en corto tiempo.</p></div>
+                </li>
+                <li>
+                    <span class="ideas__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span>
+                    <div><strong>Lo que acompañamos</strong><p>Desde depresión y ansiedad hasta empoderamiento y calidad de vida familiar.</p></div>
+                </li>
+                <li>
+                    <span class="ideas__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 8l-3 7h6Zm10 0-3 7h6Z"/></svg></span>
+                    <div><strong>Seguridad y equilibrio</strong><p>Cada sesión en CENPAIF se centra en ayudarte a desarrollar seguridad personal y encontrar equilibrio.</p></div>
+                </li>
+            </ul>
             {{ m.boton('Agenda tu cita', sitio.enlaces.agenda, 'izquierda') }}
         </div>
     </div>

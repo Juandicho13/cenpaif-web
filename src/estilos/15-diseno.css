@@ -406,12 +406,12 @@ body {
 
 @media (max-width: 767px) {
     .inicio-portada {
-        padding: 116px 18px 52px;
+        padding: 92px 18px 96px;
     }
 
     .inicio-portada__caja {
         grid-template-columns: 1fr;
-        gap: 34px;
+        gap: 22px;
     }
 
     .inicio-portada__titulo {
@@ -1314,4 +1314,64 @@ body {
     .caja-servicio--orilla:has(.caja-servicio__fondo) .e-columna:has(.vidrio) {
         width: clamp(280px, 26vw, 380px);
     }
+}
+
+/* ---------- Quiénes somos: entrada y tres ideas ---------- */
+.quienes__entrada {
+    margin: 0 0 22px;
+    color: var(--tinta);
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.ideas {
+    display: grid;
+    gap: 14px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.ideas li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background-color: var(--lavanda-niebla);
+}
+
+.ideas__icono {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #fff;
+    color: var(--lavanda-fuerte);
+}
+
+.ideas__icono svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ideas strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--indigo);
+    font-size: 16.5px;
+}
+
+.ideas p {
+    margin: 0;
+    color: var(--gris-texto);
+    font-size: 15.5px;
+    line-height: 1.55;
 }
