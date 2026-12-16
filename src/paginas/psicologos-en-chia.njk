@@ -51,10 +51,12 @@
             {{ foto('oficina-ilustrada', 'Ilustración del consultorio de CENPAIF en Chía, con vista a las montañas', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
         </figure>
         <div class="quienes__texto">
-            {{ m.titulo('¿Por qué Elegir Psicólogos en CENPAIF?', 'h2', 'titulo-ekit--verde') }}
-            <div class="texto-gilroy">
-                <p>Por su profesionalismo, su efectividad con técnicas psicológicas actualizadas y su empatía y atención personalizada. Con habilitación por secretaria de salud tanto para el servicio virtual como presencial</p>
-            </div>
+            {{ m.titulo('¿Por qué elegir CENPAIF?', 'h2', 'titulo-ekit--verde') }}
+            <ul class="cowork__lista">
+                <li><strong>Profesionales con técnicas actualizadas</strong><span>Terapias efectivas y basadas en la psicología de hoy.</span></li>
+                <li><strong>Atención personalizada</strong><span>Un acompañamiento cercano y empático en cada sesión.</span></li>
+                <li><strong>Habilitados por la Secretaría de Salud</strong><span>Tanto el servicio presencial como el virtual.</span></li>
+            </ul>
         </div>
     </div>
 </section>
@@ -62,14 +64,23 @@
 {# ---------- Atención presencial y virtual ---------- #}
 <section class="bloque bloque--niebla">
     <div class="bloque__caja quienes quienes--invertida">
-        <figure class="quienes__foto quienes__foto--centro">
+        <figure class="quienes__foto quienes__foto--centro cowork__foto">
             {{ foto('claudia-virtual', 'La Dra. Claudia atiende una sesión virtual desde el consultorio', { tamanos: '(max-width: 1024px) 92vw, 520px' }) }}
+            <figcaption class="cowork__precio modalidad__sello"><span class="modalidad__punto" aria-hidden="true"></span> Sesiones virtuales</figcaption>
         </figure>
         <div class="quienes__texto">
-            {{ m.titulo('Atención presencial y virtual', 'h2', 'titulo-ekit--verde') }}
-            <div class="texto-gilroy">
-                <p>En<strong> Cenpaif</strong> brindamos experiencia y flexibilidad para el apoyo profesional que requieras.</p>
-                <p>Tanto Presencial en nuestras instalaciones como Virtual con nuestra Plataforma web especializada que garantiza la seguridad en los encuentros virtuales de telemedicina desde cualquier lugar del mundo.</p>
+            {{ m.titulo('Tu terapia, donde estés', 'h2', 'titulo-ekit--verde') }}
+            <p class="cowork__entrada">Elige cómo quieres tus sesiones. Es la misma psicóloga y la misma calidad en las dos.</p>
+            <div class="modalidades">
+                <div class="modalidad modalidad--virtual">
+                    <span class="modalidad__marca">Desde cualquier lugar</span>
+                    <strong>Virtual</strong>
+                    <span>Por videollamada segura en nuestra plataforma de telemedicina. Desde cualquier lugar del mundo, solo necesitas internet.</span>
+                </div>
+                <div class="modalidad">
+                    <strong>Presencial</strong>
+                    <span>En nuestro consultorio en Chía, con vista a las montañas.</span>
+                </div>
             </div>
             {{ m.boton('Agenda tu cita', sitio.enlaces.agenda + '?servicio=psicologia-individual', 'izquierda') }}
         </div>
