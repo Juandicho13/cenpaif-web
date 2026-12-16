@@ -177,3 +177,8 @@
         animation: none;
     }
 }
+
+/* Zona de toque cómoda en celular */
+@media (pointer: coarse) {
+    .cambio__botones button { padding: 11px 18px; }
+}

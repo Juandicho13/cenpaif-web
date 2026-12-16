@@ -21,7 +21,13 @@ jobs:
       - name: Traer reseñas
         env:
           GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
-        run: node scripts/actualizar-resenas.mjs
+        # Sin la llave de Google en los secretos del repositorio no hay nada que traer: se avisa y se sigue, sin marcar error cada día
+        run: |
+          if [ -z "$GOOGLE_PLACES_KEY" ]; then
+            echo "::notice::Falta el secreto GOOGLE_PLACES_KEY: las reseñas no se actualizan solas. La página sigue mostrando las guardadas."
+            exit 0
+          fi
+          node scripts/actualizar-resenas.mjs
       - name: Guardar si cambiaron
         run: |
           if git diff --quiet src/resenas.json; then
