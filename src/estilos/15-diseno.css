@@ -1426,3 +1426,20 @@ body {
 @media (max-width: 520px) { .modalidades { grid-template-columns: 1fr; } }
 .quienes__texto .titulo-ekit + .cowork__lista { margin-top: 22px; }
 .modalidad__marca { white-space: nowrap; }
+
+/* Presencial y virtual */
+.quienes__texto .titulo-ekit + .mod-switch { margin-top: 22px; }
+.mod-switch { margin: 0 0 26px; }
+.mod-switch__texto { min-height: 3em; }
+.mod-switch__botones { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--lavanda-bruma); gap: 4px; }
+.mod-switch__botones button { border: 0; background: none; padding: 9px 22px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--indigo); cursor: pointer; transition: background-color .25s, color .25s; }
+.mod-switch__botones button[aria-selected="true"] { background: var(--indigo); color: #fff; }
+.mod-switch__texto { margin: 14px 0 0; font-size: 18px; color: var(--tinta-suave, #4a4a68); }
+.mod-lista { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 16px; }
+.mod-lista li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.mod-lista__icono { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--lavanda-niebla); color: var(--indigo); box-shadow: inset 0 0 0 1px var(--lavanda-bruma); }
+.mod-lista__icono svg { width: 20px; height: 20px; }
+.mod-lista strong { display: block; font-size: 17px; color: var(--indigo); }
+.mod-lista span:not(.mod-lista__icono) { color: var(--tinta-suave, #4a4a68); }
+.mod-frase { margin: 0 0 28px; font-size: 22px; line-height: 1.45; color: var(--indigo); }
+.mod-frase em { font-style: normal; font-weight: 700; color: #5555bf; }

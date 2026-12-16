@@ -70,17 +70,13 @@
         </figure>
         <div class="quienes__texto">
             {{ m.titulo('Tu terapia, donde estés', 'h2', 'titulo-ekit--verde') }}
-            <p class="cowork__entrada">Elige cómo quieres tus sesiones. Es la misma psicóloga y la misma calidad en las dos.</p>
-            <div class="modalidades">
-                <div class="modalidad modalidad--virtual">
-                    <span class="modalidad__marca">Desde cualquier lugar</span>
-                    <strong>Virtual</strong>
-                    <span>Por videollamada segura en nuestra plataforma de telemedicina. Desde cualquier lugar del mundo, solo necesitas internet.</span>
+            <div class="mod-switch" data-mod>
+                <div class="mod-switch__botones" role="tablist">
+                    <button type="button" role="tab" aria-selected="true" data-mod-btn="0">Virtual</button>
+                    <button type="button" role="tab" aria-selected="false" data-mod-btn="1">Presencial</button>
                 </div>
-                <div class="modalidad">
-                    <strong>Presencial</strong>
-                    <span>En nuestro consultorio en Chía, con vista a las montañas.</span>
-                </div>
+                <p class="mod-switch__texto" data-mod-txt="0">Por videollamada segura, desde cualquier lugar del mundo.</p>
+                <p class="mod-switch__texto" data-mod-txt="1" hidden>En nuestro consultorio en Chía, con vista a las montañas.</p>
             </div>
             {{ m.boton('Agenda tu cita', sitio.enlaces.agenda + '?servicio=psicologia-individual', 'izquierda') }}
         </div>

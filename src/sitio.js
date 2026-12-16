@@ -497,3 +497,16 @@
             lista.appendChild(li);
         });
 })();
+
+/* Interruptor Virtual / Presencial */
+(function () {
+    document.querySelectorAll('[data-mod]').forEach(function (caja) {
+        caja.querySelectorAll('[data-mod-btn]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var n = b.getAttribute('data-mod-btn');
+                caja.querySelectorAll('[data-mod-btn]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+                caja.querySelectorAll('[data-mod-txt]').forEach(function (t) { t.hidden = t.getAttribute('data-mod-txt') !== n; });
+            });
+        });
+    });
+})();
