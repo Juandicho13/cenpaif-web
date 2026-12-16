@@ -459,3 +459,41 @@
         ojo.observe(el);
     });
 })();
+
+/* Planes y precios de la oficina: los pone la doctora en su panel */
+(function () {
+    var lista = document.querySelector('[data-precios]');
+    if (!lista) return;
+    var extra = document.querySelector('.planes__extra');
+    function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
+    function pintar(d) {
+        lista.textContent = '';
+        d.planes.forEach(function (p) {
+            var li = el('li', 'plan' + (p.destacado ? ' plan--destacado' : ''));
+            li.appendChild(el('h3', 'plan__nombre', p.nombre));
+            var precio = el('p', 'plan__precio', '$' + Number(p.precio).toLocaleString('es-CO') + ' ');
+            if (p.unidad) precio.appendChild(el('span', '', p.unidad));
+            li.appendChild(precio);
+            if (p.nota) li.appendChild(el('p', 'plan__nota', p.nota));
+            if (p.incluye && p.incluye.length) {
+                var ul = el('ul', 'plan__lista');
+                p.incluye.forEach(function (x) { ul.appendChild(el('li', '', x)); });
+                li.appendChild(ul);
+            }
+            lista.appendChild(li);
+        });
+        if (extra && d.extra) { extra.textContent = d.extra; extra.hidden = false; }
+        lista.removeAttribute('aria-busy');
+    }
+    fetch(lista.getAttribute('data-precios'))
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(pintar)
+        .catch(function () {
+            lista.textContent = '';
+            lista.removeAttribute('aria-busy');
+            var li = el('li', 'plan');
+            li.appendChild(el('h3', 'plan__nombre', 'Consulta los planes'));
+            li.appendChild(el('p', 'plan__nota', 'Escríbenos por WhatsApp y te contamos los precios vigentes.'));
+            lista.appendChild(li);
+        });
+})();

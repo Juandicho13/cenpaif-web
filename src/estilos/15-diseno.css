@@ -1406,3 +1406,8 @@ body {
 .cowork__foto { position: relative; }
 .cowork__precio { position: absolute; left: 18px; bottom: 18px; display: flex; align-items: baseline; gap: 6px; padding: 10px 16px; border-radius: 16px; background: rgba(255, 255, 255, .94); box-shadow: 0 10px 30px -12px rgba(29, 27, 69, .45); font-weight: 800; font-size: 22px; color: var(--indigo); }
 .cowork__precio span { font-size: 13px; font-weight: 600; color: var(--gris, #6b6a85); }
+
+/* Planes mientras llegan los precios del panel */
+.plan--cargando { min-height: 260px; background: linear-gradient(100deg, #f4f3fb 30%, #fbfaff 50%, #f4f3fb 70%) 0 0 / 300% 100%; animation: plan-carga 1.4s linear infinite; }
+@keyframes plan-carga { to { background-position: -300% 0; } }
+@media (prefers-reduced-motion: reduce) { .plan--cargando { animation: none; } }

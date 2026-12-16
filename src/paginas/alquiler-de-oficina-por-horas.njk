@@ -60,39 +60,13 @@
             {{ m.titulo('Planes y precios', 'h2', 'titulo-ekit--verde') }}
             <p>Escoge nuestros planes o elige el de tu conveniencia. Horas fijas o seleccionadas, según tu preferencia.</p>
         </div>
-        <ul class="planes">
-            <li class="plan">
-                <h3 class="plan__nombre">Por hora</h3>
-                <p class="plan__precio">$48.000 <span>la hora</span></p>
-                <p class="plan__nota">Según disponibilidad</p>
-                <ul class="plan__lista">
-                    <li>Oficina privada amoblada</li>
-                    <li>Servicio de internet</li>
-                    <li>Recepción y parqueadero</li>
-                </ul>
-            </li>
-            <li class="plan">
-                <h3 class="plan__nombre">Plan 8 horas mensuales</h3>
-                <p class="plan__precio">$320.000 <span>al mes</span></p>
-                <p class="plan__nota">Espacio físico</p>
-                <ul class="plan__lista">
-                    <li>Incluye todos los servicios</li>
-                    <li>Horas fijas o seleccionadas</li>
-                    <li>Según preferencia</li>
-                </ul>
-            </li>
-            <li class="plan plan--destacado">
-                <h3 class="plan__nombre">Plan 64 horas mensuales</h3>
-                <p class="plan__precio">$960.000 <span>al mes</span></p>
-                <p class="plan__nota">Espacio físico</p>
-                <ul class="plan__lista">
-                    <li>Incluye todos los servicios</li>
-                    <li>Horas fijas o seleccionadas</li>
-                    <li>Según preferencia</li>
-                </ul>
-            </li>
+        {# Los planes y precios los pone la doctora en su panel (Oficina, Precios de la página) #}
+        <ul class="planes" data-precios="https://app.cenpaif.com/oficina/precios" aria-busy="true">
+            <li class="plan plan--cargando"></li>
+            <li class="plan plan--cargando"></li>
+            <li class="plan plan--cargando"></li>
         </ul>
-        <p class="planes__extra">Sala de conferencias y dirección comercial: <strong>$80.000</strong> para planes de 3 meses en adelante.</p>
+        <p class="planes__extra" hidden></p>
     </div>
 </section>
 
