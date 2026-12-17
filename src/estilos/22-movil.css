@@ -29,6 +29,12 @@
     }
 
     /* ----- Barra de abajo ----- */
+    /* Al llegar al final, lo que el navegador pinta fuera de la página (detrás de su barra y al
+       estirar de más) toma el color del pie, para que no quede una franja blanca. Lo prende sitio.js. */
+    html.al-final {
+        background-color: var(--indigo-noche);
+    }
+
     /* El espacio para la barra va dentro del pie, así no queda una franja vacía al final */
     .pie {
         padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));

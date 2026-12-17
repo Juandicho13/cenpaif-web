@@ -510,3 +510,16 @@
         });
     });
 })();
+
+// En celular, al llegar al pie: el fondo de fuera de la página (detrás de la barra del navegador
+// y al estirar de más) pasa al color del pie; al subir vuelve a blanco.
+(() => {
+    const pie = document.querySelector('.pie'), tema = document.querySelector('meta[name="theme-color"]');
+    if (!pie || !('IntersectionObserver' in window)) return;
+    const noche = getComputedStyle(document.documentElement).getPropertyValue('--indigo-noche').trim() || '#1d1b45';
+    new IntersectionObserver(([e]) => {
+        const alFinal = e.isIntersecting && matchMedia('(max-width: 767px)').matches;
+        document.documentElement.classList.toggle('al-final', alFinal);
+        if (tema) tema.setAttribute('content', alFinal ? noche : '#ffffff');
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(pie);
+})();
